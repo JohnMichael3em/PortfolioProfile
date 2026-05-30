@@ -1011,6 +1011,7 @@ h3 {
   border: 1px solid var(--border-color);
   cursor: pointer; /* Changes mouse to a hand icon */
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  min-height: 400px;
 }
 
 .academic-hero:hover {
@@ -1068,11 +1069,11 @@ h3 {
 }
 
 .academic-hero .carousel-btn-left {
-  left: var(--spacing-lg);
+  left: 20px;
 }
 
 .academic-hero .carousel-btn-right {
-  right: var(--spacing-lg);
+  right: 20px;
 }
 
 .carousel {
