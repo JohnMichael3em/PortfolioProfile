@@ -1,11 +1,3 @@
-// ============================================
-// PORTFOLIO - COMPLETE SCRIPTS
-// Vanilla JavaScript | ES6+
-// ============================================
-
-// ============================================
-// ELEMENT REFERENCES
-// ============================================
 
 const htmlElement = document.documentElement;
 const body = document.body;
