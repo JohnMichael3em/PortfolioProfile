@@ -176,7 +176,8 @@ class TypingAnimation {
       "I'm a BSIT Student",
       "Aspiring Front End Developer",
       "Aspiring UI/UX Designer",
-      "QA Tester",
+      "Aspiring QA Tester",
+      "Aspiring QA Lead",
     ];
     this.currentPhrase = 0;
     this.currentChar = 0;
@@ -387,13 +388,13 @@ class AcademicProjectsManager {
     this.projects = [
       {
         name: "SonarSight",
-        description: "Advanced sonar visualization system",
+        description: "An AI-Powered Mobile System Dedicated for Visually Impaired/nthat has built in TTS",
         folder: "sonarsight",
         color: "#1e3a5f",
       },
       {
         name: "AeroFeedback",
-        description: "Aerodynamic feedback analysis tool",
+        description: "A Satisfaction and feedback Website for Aero Airlines",
         folder: "aerofeedback",
         color: "#2d5a3d",
       },
@@ -405,13 +406,13 @@ class AcademicProjectsManager {
       },
       {
         name: "VITS",
-        description: "Vehicle information tracking system",
+        description: "Valenzuela Information and Technology System",
         folder: "vits",
         color: "#5a3d2d",
       },
       {
         name: "Balitech",
-        description: "Tourism technology solution",
+        description: "A feedback form Website that is Applicable for all Users",
         folder: "balitech",
         color: "#3d5a4d",
       },
