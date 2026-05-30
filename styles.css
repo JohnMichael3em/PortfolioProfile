@@ -999,13 +999,24 @@ h3 {
 }
 
 .academic-hero {
-  min-height: 300px;
+  min-height: 400px; /* Made slightly taller for better image visibility */
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   margin-bottom: var(--spacing-xxl);
   position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  cursor: pointer; /* Changes mouse to a hand icon */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.academic-hero:hover {
+  border-color: var(--accent-color);
+  box-shadow: var(--shadow);
+  transform: translateY(-4px); /* Slight lift effect on hover */
 }
 
 .hero-background {
@@ -1014,53 +1025,54 @@ h3 {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    135deg,
-    var(--secondary-bg) 0%,
-    var(--primary-bg) 100%
-  );
   z-index: 0;
-  border-radius: 8px;
-  transition: background-image 0.5s ease-in-out;
+  transition: background-image 0.5s ease-in-out; /* Smooth crossfade between images */
 }
 
 .academic-hero .hero-content {
   position: relative;
   z-index: 1;
+  padding: 0 var(--spacing-xxl);
 }
 
 .hero-title {
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-3xl);
   margin-bottom: var(--spacing-lg);
+  color: #ffffff; /* Forces text to be white to contrast the dark image overlay */
 }
 
 .hero-description {
-  color: var(--text-secondary);
+  color: #cccccc;
   font-size: var(--font-size-lg);
 }
 
-.carousel-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-lg);
-  margin-bottom: var(--spacing-xxl);
+/* Position the buttons inside the hero banner */
+.academic-hero .carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background-color: var(--accent-color);
+  color: var(--primary-bg);
+  border: none;
+  width: 44px;
+  height: 44px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: opacity 0.3s ease;
 }
 
-.carousel-container {
-  position: relative;
-  flex: 1;
-  overflow: hidden;
+.academic-hero .carousel-btn:hover {
+  opacity: 0.8;
 }
 
-.carousel-track {
-  display: flex;
-  transition: transform 0.6s ease;
-  border-radius: 8px;
-  overflow: visible;
-  background-color: var(--secondary-bg);
-  min-height: 300px;
-  border: 1px solid var(--border-color);
+.academic-hero .carousel-btn-left {
+  left: var(--spacing-lg);
+}
+
+.academic-hero .carousel-btn-right {
+  right: var(--spacing-lg);
 }
 
 .carousel {
@@ -1073,20 +1085,7 @@ h3 {
   border: 1px solid var(--border-color);
 }
 
-.carousel-item {
-  min-width: 300px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  background-color: var(--secondary-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  margin-right: var(--spacing-lg);
-  padding: var(--spacing-lg);
-}
+
 
 .carousel-item:hover {
   border-color: var(--accent-color);
