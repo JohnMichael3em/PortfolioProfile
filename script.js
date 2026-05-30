@@ -379,47 +379,38 @@ class TechStackManager {
 
 const techStack = new TechStackManager();
 
-// ============================================
-// ACADEMIC PROJECTS (CAROUSEL & MODAL)
-// ============================================
-
 class AcademicProjectsManager {
   constructor() {
     this.projects = [
       {
         name: "SonarSight",
-        description: "An AI-Powered Mobile System Dedicated for Visually Impaired/nthat has built in TTS",
+        description: "An AI-Powered Mobile System Dedicated for Visually Impaired\nthat has built in TTS",
         folder: "sonarsight",
-        color: "#1e3a5f",
-        image: "#sonar1.jpg",
+        image: "Sonarsight/sonar1.jpg"
       },
       {
         name: "AeroFeedback",
         description: "A Satisfaction and feedback Website for Aero Airlines",
         folder: "aerofeedback",
-        color: "#2d5a3d",
-        image: "#af4.png",
+        image: "Aerofeedback/af1.png"
       },
       {
         name: "E-Commerce",
         description: "Full-stack e-commerce platform",
         folder: "e-commerce",
-        color: "#3d3a5a",
-        image: "#e-commerce.png",
+        image: "E-Commerce/e-commerce_1.png"
       },
       {
         name: "VITS",
         description: "Valenzuela Information and Technology System",
         folder: "vits",
-        color: "#5a3d2d",
-        image: "#sonar1.jpg",
+        image: "VITS/vits1.png" // Ensure you have this image
       },
       {
         name: "Balitech",
         description: "A feedback form Website that is Applicable for all Users",
         folder: "balitech",
-        color: "#3d5a4d",
-        image: "#balitech1.png",
+        image: "Balitech/balitech1.png"
       },
     ];
 
@@ -430,53 +421,44 @@ class AcademicProjectsManager {
   }
 
   init() {
-    this.renderCarousel();
     this.setupCarouselButtons();
     this.setupModalButtons();
     this.setupKeyboardShortcuts();
+    this.setupHeroClick(); // New method to handle banner clicks
     this.updateHeroArea();
   }
 
-  renderCarousel() {
-    if (!carouselTrack) return;
-
-    carouselTrack.innerHTML = "";
-    this.projects.forEach((project, index) => {
-      const item = document.createElement("div");
-      item.className = `carousel-item ${index === 0 ? "active" : ""}`;
-      item.innerHTML = `
-        <div style="width: 100%; height: 100%; background: linear-gradient(to right, ${project.color}, rgba(0,0,0,0.3)); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;">
-          <h3 style="font-size: 1.5rem; margin-bottom: var(--spacing-md);">${project.name}</h3>
-          <p style="font-size: 0.9rem; text-align: center; font-weight: normal;">${project.description}</p>
-        </div>
-      `;
-      item.addEventListener("click", () => this.selectProject(index));
-      carouselTrack.appendChild(item);
-    });
+  setupHeroClick() {
+    const academicHero = document.getElementById("academicHero");
+    if (academicHero) {
+      academicHero.addEventListener("click", (e) => {
+        // Open modal ONLY if the user didn't click the left/right navigation arrows
+        if (!e.target.classList.contains("carousel-btn")) {
+          this.openModal();
+        }
+      });
+    }
   }
 
   setupCarouselButtons() {
     if (carouselBtnLeft) {
-      carouselBtnLeft.addEventListener("click", () => this.previousProject());
+      carouselBtnLeft.addEventListener("click", (e) => {
+        e.stopPropagation(); // Prevents click from bubbling to the banner
+        this.previousProject();
+      });
     }
     if (carouselBtnRight) {
-      carouselBtnRight.addEventListener("click", () => this.nextProject());
+      carouselBtnRight.addEventListener("click", (e) => {
+        e.stopPropagation(); // Prevents click from bubbling to the banner
+        this.nextProject();
+      });
     }
   }
 
   startAutoRotation() {
-    // Auto-rotate carousel every 4 seconds
     setInterval(() => {
       this.nextProject();
     }, 4000);
-  }
-
-  selectProject(index) {
-    this.currentProjectIndex = index;
-    this.currentImageIndex = 0;
-    this.updateCarouselUI();
-    this.updateHeroArea();
-    this.preloadProjectImages();
   }
 
   previousProject() {
@@ -484,7 +466,6 @@ class AcademicProjectsManager {
       (this.currentProjectIndex - 1 + this.projects.length) %
       this.projects.length;
     this.currentImageIndex = 0;
-    this.updateCarouselUI();
     this.updateHeroArea();
   }
 
@@ -492,38 +473,25 @@ class AcademicProjectsManager {
     this.currentProjectIndex =
       (this.currentProjectIndex + 1) % this.projects.length;
     this.currentImageIndex = 0;
-    this.updateCarouselUI();
     this.updateHeroArea();
   }
 
-  updateCarouselUI() {
-    const items = document.querySelectorAll(".carousel-item");
-    items.forEach((item, index) => {
-      if (index === this.currentProjectIndex) {
-        item.classList.add("active");
-      } else {
-        item.classList.remove("active");
-      }
-    });
-  }
-
   updateHeroArea() {
-  const project = this.projects[this.currentProjectIndex];
-  
-  if (heroBackground) {
-    // The linear-gradient acts as a dark overlay (0.7 opacity) over your image
-    heroBackground.style.backgroundImage = `linear-gradient(rgba(15, 15, 20, 0.7), rgba(15, 15, 20, 0.9)), url('${project.image}')`;
-    heroBackground.style.backgroundSize = "cover";
-    heroBackground.style.backgroundPosition = "center";
+    const project = this.projects[this.currentProjectIndex];
+    if (heroBackground) {
+      // Uses a flat, dark, semi-transparent overlay (no gradients) on top of the image
+      heroBackground.style.backgroundImage = `linear-gradient(rgba(30, 30, 30, 0.75), rgba(30, 30, 30, 0.75)), url('${project.image || ""}')`;
+      heroBackground.style.backgroundSize = "cover";
+      heroBackground.style.backgroundPosition = "center";
+    }
+    if (heroTitle) {
+      heroTitle.textContent = project.name;
+    }
+    if (heroDescription) {
+      heroDescription.textContent = project.description;
+    }
+    this.preloadProjectImages();
   }
-  
-  if (heroTitle) {
-    heroTitle.textContent = project.name;
-  }
-  if (heroDescription) {
-    heroDescription.textContent = project.description;
-  }
-}
 
   preloadProjectImages() {
     const folder = this.projects[this.currentProjectIndex].folder;
@@ -534,10 +502,7 @@ class AcademicProjectsManager {
     const project = this.projects[this.currentProjectIndex];
     const folder = project.folder;
 
-    if (
-      !this.projectImages[folder] ||
-      this.projectImages[folder].length === 0
-    ) {
+    if (!this.projectImages[folder] || this.projectImages[folder].length === 0) {
       this.projectImages[folder] = await this.loadProjectImages(folder);
     }
 
@@ -549,38 +514,13 @@ class AcademicProjectsManager {
   }
 
   async loadProjectImages(folder) {
-    // Using actual folder and file names from the project directories
     const imageMap = {
-      sonarsight: [
-        "Sonarsight/sonar1.jpg",
-        "Sonarsight/sonar2.jpg",
-        "Sonarsight/sonar3.jpg",
-        "Sonarsight/sonar4.jpg",
-      ],
-      aerofeedback: [
-        "Aerofeedback/af1.png",
-        "Aerofeedback/af2.png",
-        "Aerofeedback/af3.png",
-        "Aerofeedback/af4.png",
-        "Aerofeedback/af5.png",
-        "Aerofeedback/af6.png",
-      ],
-      "e-commerce": [
-        "E-Commerce/e-commerce_1.png",
-        "E-Commerce/e-commerce_2.png",
-        "E-Commerce/e-commerce_3.png",
-        "E-Commerce/e-commerce_4.png",
-      ],
+      sonarsight: ["Sonarsight/sonar1.jpg", "Sonarsight/sonar2.jpg", "Sonarsight/sonar3.jpg", "Sonarsight/sonar4.jpg"],
+      aerofeedback: ["Aerofeedback/af1.png", "Aerofeedback/af2.png", "Aerofeedback/af3.png", "Aerofeedback/af4.png", "Aerofeedback/af5.png", "Aerofeedback/af6.png"],
+      "e-commerce": ["E-Commerce/e-commerce_1.png", "E-Commerce/e-commerce_2.png", "E-Commerce/e-commerce_3.png", "E-Commerce/e-commerce_4.png"],
       vits: [],
-      balitech: [
-        "Balitech/balitech1.png",
-        "Balitech/balitech2.png",
-        "Balitech/balitech3.png",
-        "Balitech/balitech4.png",
-        "Balitech/balitech5.png",
-      ],
+      balitech: ["Balitech/balitech1.png", "Balitech/balitech2.png", "Balitech/balitech3.png", "Balitech/balitech4.png", "Balitech/balitech5.png"],
     };
-
     return imageMap[folder] || [];
   }
 
@@ -597,15 +537,9 @@ class AcademicProjectsManager {
 
     if (images.length > 0) {
       const imagePath = images[this.currentImageIndex];
-      if (modalImage) {
-        modalImage.src = imagePath;
-      }
-      if (modalProjectTitle) {
-        modalProjectTitle.textContent = project.name;
-      }
-      if (modalImageCounter) {
-        modalImageCounter.textContent = `Image ${this.currentImageIndex + 1} of ${images.length}`;
-      }
+      if (modalImage) modalImage.src = imagePath;
+      if (modalProjectTitle) modalProjectTitle.textContent = project.name;
+      if (modalImageCounter) modalImageCounter.textContent = `Image ${this.currentImageIndex + 1} of ${images.length}`;
     }
   }
 
@@ -613,7 +547,6 @@ class AcademicProjectsManager {
     const project = this.projects[this.currentProjectIndex];
     const folder = project.folder;
     const images = this.projectImages[folder] || [];
-
     if (images.length > 0) {
       this.currentImageIndex = (this.currentImageIndex + 1) % images.length;
       this.showModalImage();
@@ -624,36 +557,17 @@ class AcademicProjectsManager {
     const project = this.projects[this.currentProjectIndex];
     const folder = project.folder;
     const images = this.projectImages[folder] || [];
-
     if (images.length > 0) {
-      this.currentImageIndex =
-        (this.currentImageIndex - 1 + images.length) % images.length;
+      this.currentImageIndex = (this.currentImageIndex - 1 + images.length) % images.length;
       this.showModalImage();
     }
   }
 
   setupModalButtons() {
-    if (modalCloseBtn) {
-      modalCloseBtn.addEventListener("click", () => this.closeModal());
-    }
-    if (modalBackdrop) {
-      modalBackdrop.addEventListener("click", () => this.closeModal());
-    }
-    if (modalNavLeft) {
-      modalNavLeft.addEventListener("click", () => this.previousImage());
-    }
-    if (modalNavRight) {
-      modalNavRight.addEventListener("click", () => this.nextImage());
-    }
-
-    // Add click listener to carousel items to open modal
-    const carouselItems = document.querySelectorAll(".carousel-item");
-    carouselItems.forEach((item) => {
-      item.addEventListener("click", () => {
-        // Single click opens modal
-        this.openModal();
-      });
-    });
+    if (modalCloseBtn) modalCloseBtn.addEventListener("click", () => this.closeModal());
+    if (modalBackdrop) modalBackdrop.addEventListener("click", () => this.closeModal());
+    if (modalNavLeft) modalNavLeft.addEventListener("click", () => this.previousImage());
+    if (modalNavRight) modalNavRight.addEventListener("click", () => this.nextImage());
   }
 
   setupKeyboardShortcuts() {
