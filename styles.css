@@ -998,28 +998,22 @@ h3 {
   padding: var(--spacing-xxl) 0;
 }
 
+/* 1. The Container MUST have position: relative to trap the buttons */
 .academic-hero {
-  min-height: 400px; /* Made slightly taller for better image visibility */
+  position: relative; 
+  min-height: 400px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   margin-bottom: var(--spacing-xxl);
-  position: relative;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--border-color);
-  cursor: pointer; /* Changes mouse to a hand icon */
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  min-height: 400px;
+  cursor: pointer;
 }
 
-.academic-hero:hover {
-  border-color: var(--accent-color);
-  box-shadow: var(--shadow);
-  transform: translateY(-4px); /* Slight lift effect on hover */
-}
-
+/* 2. The Background Image Overlay */
 .hero-background {
   position: absolute;
   top: 0;
@@ -1027,40 +1021,44 @@ h3 {
   width: 100%;
   height: 100%;
   z-index: 0;
-  transition: background-image 0.5s ease-in-out; /* Smooth crossfade between images */
+  transition: background-image 0.5s ease-in-out;
 }
 
+/* 3. The Text Content */
 .academic-hero .hero-content {
   position: relative;
   z-index: 1;
   padding: 0 var(--spacing-xxl);
 }
 
-.hero-title {
+.academic-hero .hero-title {
   font-size: var(--font-size-3xl);
   margin-bottom: var(--spacing-lg);
-  color: #ffffff; /* Forces text to be white to contrast the dark image overlay */
+  color: #ffffff !important;
 }
 
-.hero-description {
-  color: #cccccc;
+.academic-hero .hero-description {
+  color: rgba(255, 255, 255, 0.9) !important;
   font-size: var(--font-size-lg);
 }
 
-/* Position the buttons inside the hero banner */
+/* 4. The Arrows - Locked inside the banner */
 .academic-hero .carousel-btn {
-  position: absolute;
+  position: absolute; /* This floats them inside the relative banner */
   top: 50%;
-  transform: translateY(-50%);
-  z-index: 10;
+  transform: translateY(-50%); /* Perfectly centers them vertically */
+  z-index: 20; /* Keeps them above the background image */
   background-color: var(--accent-color);
-  color: var(--primary-bg);
+  color: #ffffff;
   border: none;
   width: 44px;
   height: 44px;
   font-size: 1.2rem;
   cursor: pointer;
   border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: opacity 0.3s ease;
 }
 
@@ -1068,12 +1066,13 @@ h3 {
   opacity: 0.8;
 }
 
+/* Push to the exact left and right edges */
 .academic-hero .carousel-btn-left {
-  left: 20px;
+  left: 20px; 
 }
 
 .academic-hero .carousel-btn-right {
-  right: 20px;
+  right: 20px; 
 }
 
 .carousel {
