@@ -643,26 +643,6 @@ h3 {
   transition: stroke-dashoffset 0.8s ease;
 }
 
-.progress-text {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.progress-percentage {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--accent-color);
-}
-
-.progress-label {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  margin-top: var(--spacing-xs);
-}
-
 .average-text {
   position: absolute;
   display: flex;
@@ -698,9 +678,10 @@ h3 {
 
 .academic-hero {
   position: relative;
-  width: 100%;
-  max-width: 1000px; /* Reduced slightly from 1200px so it doesn't span too wide */
-  aspect-ratio: 16 / 9; /* Locks the box into a perfect widescreen rectangle */
+  width: 95%;
+  max-width: 1000px; 
+  aspect-ratio: 16 / 9; 
+  max-height: 500px; /* Caps the height so it doesn't get unmanageably tall */
   margin: 0 auto;    
   display: flex;
   align-items: center;
@@ -712,6 +693,7 @@ h3 {
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
 .academic-hero:hover {
   border-color: var(--accent-color);
   box-shadow: var(--shadow);
@@ -725,6 +707,9 @@ h3 {
   width: 100%;
   height: 100%;
   z-index: 0;
+  background-size: cover; /* Forces the image to fill the box smoothly */
+  background-position: center; 
+  background-repeat: no-repeat;
   transition: background-image 0.5s ease-in-out;
 }
 
@@ -753,7 +738,9 @@ h3 {
   margin-top: var(--spacing-xl);
 }
 
-.carousel-controls .carousel-btn {
+/* The true fix for the buttons! Position Static ensures they stay put. */
+.carousel-btn {
+  position: static; 
   background-color: var(--accent-color);
   color: #ffffff;
   border: none;
@@ -764,11 +751,14 @@ h3 {
   border-radius: 30px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  width: auto; /* Overrides the old 44px lock */
+  height: auto;
   transition: opacity 0.3s ease, transform 0.2s ease;
 }
 
-.carousel-controls .carousel-btn:hover {
+.carousel-btn:hover {
   opacity: 0.9;
   transform: translateY(-2px);
 }
@@ -1063,11 +1053,6 @@ h3 {
   h2 {
     font-size: var(--font-size-xl);
   }
-
-  .carousel-controls .carousel-btn {
-    padding: 10px 20px;
-    font-size: 0.9rem;
-  }
 }
 
 @media (max-width: 480px) {
@@ -1138,10 +1123,6 @@ h3 {
     font-size: 1.5rem;
   }
 
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-
   .modal-content {
     width: 95%;
     max-height: 90vh;
@@ -1186,58 +1167,4 @@ h3 {
 [data-theme="light"] .contact-form input::placeholder,
 [data-theme="light"] .contact-form textarea::placeholder {
   color: #636e72;
-}
-/* ============================================
-   EMERGENCY OVERRIDES (Keep at the bottom!)
-   ============================================ */
-
-/* 1. Kill the floating arrows permanently */
-.carousel-controls .carousel-btn {
-  position: static !important; /* This stops them from flying up to the profile */
-  transform: none !important; /* Removes the old 50% shift */
-  margin: 0 10px !important; /* Adds safe space between the two buttons */
-  background-color: var(--accent-color) !important;
-  color: #ffffff !important;
-  border: none !important;
-  padding: 12px 28px !important;
-  font-size: 1rem !important;
-  font-weight: 600 !important;
-  border-radius: 30px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-  z-index: 10 !important;
-}
-
-.carousel-controls .carousel-btn:hover {
-  opacity: 0.9 !important;
-  transform: translateY(-2px) !important;
-}
-
-/* 2. Fix the squished/stretched banner width */
-.academic-hero {
-  position: relative !important;
-  width: 100% !important;
-  max-width: 100% !important; /* Allows it to comfortably fill the container */
-  height: 500px !important; /* Forces a tall, cinematic height */
-  margin: 0 auto !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  border-radius: 12px !important;
-  overflow: hidden !important;
-}
-
-/* 3. Force the image to cover perfectly without stretching */
-.hero-background {
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  z-index: 0 !important;
-  background-size: cover !important; /* Magic rule that prevents image distortion */
-  background-position: center !important; /* Keeps the most important part of the image in view */
-  background-repeat: no-repeat !important;
 }
