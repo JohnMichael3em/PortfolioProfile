@@ -391,30 +391,35 @@ class AcademicProjectsManager {
         description: "An AI-Powered Mobile System Dedicated for Visually Impaired/nthat has built in TTS",
         folder: "sonarsight",
         color: "#1e3a5f",
+        image: "#sonar1.jpg",
       },
       {
         name: "AeroFeedback",
         description: "A Satisfaction and feedback Website for Aero Airlines",
         folder: "aerofeedback",
         color: "#2d5a3d",
+        image: "#af4.png",
       },
       {
         name: "E-Commerce",
         description: "Full-stack e-commerce platform",
         folder: "e-commerce",
         color: "#3d3a5a",
+        image: "#e-commerce.png",
       },
       {
         name: "VITS",
         description: "Valenzuela Information and Technology System",
         folder: "vits",
         color: "#5a3d2d",
+        image: "#sonar1.jpg",
       },
       {
         name: "Balitech",
         description: "A feedback form Website that is Applicable for all Users",
         folder: "balitech",
         color: "#3d5a4d",
+        image: "#balitech1.png",
       },
     ];
 
@@ -503,17 +508,22 @@ class AcademicProjectsManager {
   }
 
   updateHeroArea() {
-    const project = this.projects[this.currentProjectIndex];
-    if (heroBackground) {
-      heroBackground.style.backgroundColor = project.color;
-    }
-    if (heroTitle) {
-      heroTitle.textContent = project.name;
-    }
-    if (heroDescription) {
-      heroDescription.textContent = project.description;
-    }
+  const project = this.projects[this.currentProjectIndex];
+  
+  if (heroBackground) {
+    // The linear-gradient acts as a dark overlay (0.7 opacity) over your image
+    heroBackground.style.backgroundImage = `linear-gradient(rgba(15, 15, 20, 0.7), rgba(15, 15, 20, 0.9)), url('${project.image}')`;
+    heroBackground.style.backgroundSize = "cover";
+    heroBackground.style.backgroundPosition = "center";
   }
+  
+  if (heroTitle) {
+    heroTitle.textContent = project.name;
+  }
+  if (heroDescription) {
+    heroDescription.textContent = project.description;
+  }
+}
 
   preloadProjectImages() {
     const folder = this.projects[this.currentProjectIndex].folder;
