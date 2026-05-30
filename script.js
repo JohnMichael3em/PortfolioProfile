@@ -184,8 +184,7 @@ class TypingAnimation {
       "I'm a BSIT Student",
       "Aspiring Front End Developer",
       "Aspiring UI/UX Designer",
-      "Aspiring QA Tester",
-       "Aspiring QA Lead",
+      "QA Tester",
     ];
     this.currentPhrase = 0;
     this.currentChar = 0;
@@ -317,7 +316,7 @@ class TechStackManager {
       {
         name: "SQLite",
         proficiency: 30,
-        icon: "Sqlite.png",
+        icon: "sqlite.png",
         description: "Embedded database",
       },
     ];
@@ -376,7 +375,7 @@ class TechStackManager {
       averagePercentage.textContent = `${average}%`;
     }
 
-    // Update circular progress
+    // Update circular progress - only if proficiencyCircle exists
     if (proficiencyCircle) {
       const circumference = 2 * Math.PI * 90; // radius is 90
       const strokeDashoffset = circumference - (average / 100) * circumference;
@@ -396,7 +395,7 @@ class AcademicProjectsManager {
     this.projects = [
       {
         name: "SonarSight",
-        description: "An AI-Powered Mobile System That Detects Currency and Has a Built-in TTS for Visually Impaired",
+        description: "Advanced sonar visualization system",
         folder: "sonarsight",
         color: "#1e3a5f",
       },
@@ -448,7 +447,7 @@ class AcademicProjectsManager {
       const item = document.createElement("div");
       item.className = `carousel-item ${index === 0 ? "active" : ""}`;
       item.innerHTML = `
-        <div style="width: 100%; height: 100%; background: linear-gradient(to right, ${project.color}, rgba(0,0,0,0.3)); display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; font-weight: bold; padding: var(--spacing-lg);">
+        <div style="width: 100%; height: 100%; background: linear-gradient(to right, ${project.color}, rgba(0,0,0,0.3)); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;">
           <h3 style="font-size: 1.5rem; margin-bottom: var(--spacing-md);">${project.name}</h3>
           <p style="font-size: 0.9rem; text-align: center; font-weight: normal;">${project.description}</p>
         </div>
