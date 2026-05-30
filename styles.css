@@ -999,21 +999,30 @@ h3 {
 }
 
 /* 1. The Container MUST have position: relative to trap the buttons */
+/* 1. The Banner: Wider, Taller, and Centered */
 .academic-hero {
-  position: relative; 
-  min-height: 400px;
+  position: relative;
+  width: 100%;
+  max-width: 1200px; /* Makes it nicely wide */
+  min-height: 450px; /* Taller to prevent the image from looking squished/stretched */
+  margin: 0 auto;    /* Centers the banner on the screen */
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  margin-bottom: var(--spacing-xxl);
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border-color);
   cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* 2. The Background Image Overlay */
+.academic-hero:hover {
+  border-color: var(--accent-color);
+  box-shadow: var(--shadow);
+  transform: translateY(-4px);
+}
+
 .hero-background {
   position: absolute;
   top: 0;
@@ -1024,7 +1033,6 @@ h3 {
   transition: background-image 0.5s ease-in-out;
 }
 
-/* 3. The Text Content */
 .academic-hero .hero-content {
   position: relative;
   z-index: 1;
@@ -1042,46 +1050,34 @@ h3 {
   font-size: var(--font-size-lg);
 }
 
-/* 4. The Arrows - Locked inside the banner */
-.academic-hero .carousel-btn {
-  position: absolute; /* This floats them inside the relative banner */
-  top: 50%;
-  transform: translateY(-50%); /* Perfectly centers them vertically */
-  z-index: 20; /* Keeps them above the background image */
+/* 2. The Container for the Arrows Below */
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xl); /* Adds breathing room below the banner */
+}
+
+/* 3. The New Button Styles (NO position: absolute anymore!) */
+.carousel-controls .carousel-btn {
   background-color: var(--accent-color);
   color: #ffffff;
   border: none;
-  width: 44px;
-  height: 44px;
-  font-size: 1.2rem;
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
-  border-radius: 4px;
-  display: flex;
+  border-radius: 30px; /* Gives them a nice pill shape */
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  transition: opacity 0.3s ease;
+  gap: 8px;
+  transition: opacity 0.3s ease, transform 0.2s ease;
 }
 
-.academic-hero .carousel-btn:hover {
-  opacity: 0.8;
-}
-
-/* Push to the exact left and right edges */
-/* Force arrows to the edges using their specific IDs */
-button#carouselBtnLeft {
-  position: absolute !important;
-  top: 50% !important;
-  left: 20px !important;
-  transform: translateY(-50%) !important;
-  z-index: 9999 !important;
-}
-
-button#carouselBtnRight {
-  position: absolute !important;
-  top: 50% !important;
-  right: 20px !important;
-  transform: translateY(-50%) !important;
-  z-index: 9999 !important;
+.carousel-controls .carousel-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
 }
 
 .carousel {
