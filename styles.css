@@ -22,8 +22,7 @@
   --spacing-xxl: 4rem;
 
   /* Typography */
-  --font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
   --font-size-base: 1rem;
   --font-size-lg: 1.25rem;
   --font-size-xl: 1.5rem;
@@ -75,9 +74,7 @@ body {
   background-color: var(--primary-bg);
   border-bottom: 1px solid var(--border-color);
   z-index: 1000;
-  transition:
-    opacity 0.3s ease,
-    visibility 0.3s ease;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
   opacity: 1;
   visibility: visible;
 }
@@ -264,12 +261,7 @@ section:last-child {
   border-bottom: none;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   line-height: 1.2;
   margin-bottom: var(--spacing-lg);
@@ -402,8 +394,7 @@ h3 {
 }
 
 @keyframes bobbing {
-  0%,
-  100% {
+  0%, 100% {
     transform: translateY(0);
   }
   50% {
@@ -437,12 +428,10 @@ h3 {
 }
 
 @keyframes blink {
-  0%,
-  49% {
+  0%, 49% {
     opacity: 1;
   }
-  50%,
-  100% {
+  50%, 100% {
     opacity: 0;
   }
 }
@@ -674,7 +663,6 @@ h3 {
   margin-top: var(--spacing-xs);
 }
 
-/* Average text styling */
 .average-text {
   position: absolute;
   display: flex;
@@ -701,59 +689,89 @@ h3 {
 }
 
 /* ============================================
-   PROJECTS SECTION
+   PROJECTS SECTION & CAROUSEL
    ============================================ */
 
-.projects {
+.academic-projects {
   padding: var(--spacing-xxl) 0;
 }
 
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: var(--spacing-lg);
-  margin-top: var(--spacing-xxl);
-}
-
-.project-card {
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: var(--spacing-lg);
-  background-color: var(--secondary-bg);
-  cursor: pointer;
-  transition: var(--transition);
+.academic-hero {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  min-height: 450px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.project-card:hover {
+.academic-hero:hover {
   border-color: var(--accent-color);
   box-shadow: var(--shadow);
   transform: translateY(-4px);
 }
 
-.project-card-content h3 {
-  margin-bottom: var(--spacing-sm);
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  transition: background-image 0.5s ease-in-out;
 }
 
-.project-card-content p {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
+.academic-hero .hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 0 var(--spacing-xxl);
+}
+
+.academic-hero .hero-title {
+  font-size: var(--font-size-3xl);
   margin-bottom: var(--spacing-lg);
+  color: #ffffff !important;
 }
 
-.project-btn {
+.academic-hero .hero-description {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-size: var(--font-size-lg);
+}
+
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+}
+
+.carousel-controls .carousel-btn {
   background-color: var(--accent-color);
-  color: var(--primary-bg);
+  color: #ffffff;
   border: none;
-  padding: var(--spacing-sm) var(--spacing-lg);
-  border-radius: 4px;
-  cursor: pointer;
+  padding: 12px 28px;
+  font-size: 1rem;
   font-weight: 600;
-  transition: var(--transition);
+  cursor: pointer;
+  border-radius: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.3s ease, transform 0.2s ease;
 }
 
-.project-btn:hover {
+.carousel-controls .carousel-btn:hover {
   opacity: 0.9;
+  transform: translateY(-2px);
 }
 
 /* ============================================
@@ -896,325 +914,6 @@ h3 {
 
 .modal-close:hover {
   color: var(--accent-color);
-}
-
-.modal-body {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-lg);
-  padding: var(--spacing-xl);
-}
-
-.modal-left {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.project-slider {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background-color: var(--secondary-bg);
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.slider-images {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.slider-images img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.slider-images img.active {
-  opacity: 1;
-}
-
-.slider-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background-color: var(--accent-color);
-  color: var(--primary-bg);
-  border: none;
-  width: 44px;
-  height: 44px;
-  font-size: 1.2rem;
-  cursor: pointer;
-  z-index: 10;
-  transition: var(--transition);
-  border-radius: 4px;
-}
-
-.slider-btn:hover {
-  opacity: 0.8;
-}
-
-.slider-prev {
-  left: var(--spacing-lg);
-}
-
-.slider-next {
-  right: var(--spacing-lg);
-}
-
-.modal-right {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-}
-
-.modal-right h2 {
-  text-align: left;
-  margin-bottom: var(--spacing-sm);
-  margin-top: 0;
-}
-
-.project-subtitle {
-  color: var(--accent-color);
-  font-weight: 600;
-  margin-bottom: var(--spacing-md);
-}
-
-.project-description {
-  color: var(--text-secondary);
-  line-height: 1.8;
-}
-
-/* ============================================
-   CAROUSEL & PROJECTS (Legacy)
-   ============================================ */
-
-.academic-projects {
-  padding: var(--spacing-xxl) 0;
-}
-
-/* 1. The Container MUST have position: relative to trap the buttons */
-/* 1. The Banner: Wider, Taller, and Centered */
-.academic-hero {
-  position: relative;
-  width: 100%;
-  max-width: 1200px; /* Makes it nicely wide */
-  min-height: 450px; /* Taller to prevent the image from looking squished/stretched */
-  margin: 0 auto;    /* Centers the banner on the screen */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--border-color);
-  cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.academic-hero:hover {
-  border-color: var(--accent-color);
-  box-shadow: var(--shadow);
-  transform: translateY(-4px);
-}
-
-.hero-background {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  transition: background-image 0.5s ease-in-out;
-}
-
-.academic-hero .hero-content {
-  position: relative;
-  z-index: 1;
-  padding: 0 var(--spacing-xxl);
-}
-
-.academic-hero .hero-title {
-  font-size: var(--font-size-3xl);
-  margin-bottom: var(--spacing-lg);
-  color: #ffffff !important;
-}
-
-.academic-hero .hero-description {
-  color: rgba(255, 255, 255, 0.9) !important;
-  font-size: var(--font-size-lg);
-}
-
-/* 2. The Container for the Arrows Below */
-.carousel-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--spacing-lg);
-  margin-top: var(--spacing-xl); /* Adds breathing room below the banner */
-}
-
-/* 3. The New Button Styles (NO position: absolute anymore!) */
-.carousel-controls .carousel-btn {
-  background-color: var(--accent-color);
-  color: #ffffff;
-  border: none;
-  padding: 12px 28px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  border-radius: 30px; /* Gives them a nice pill shape */
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: opacity 0.3s ease, transform 0.2s ease;
-}
-
-.carousel-controls .carousel-btn:hover {
-  opacity: 0.9;
-  transform: translateY(-2px);
-}
-
-.carousel {
-  display: flex;
-  transition: transform 0.6s ease;
-  border-radius: 8px;
-  overflow: hidden;
-  background-color: var(--secondary-bg);
-  height: 300px;
-  border: 1px solid var(--border-color);
-}
-
-
-
-.carousel-item:hover {
-  border-color: var(--accent-color);
-  background-color: var(--accent-color);
-  color: var(--primary-bg);
-  box-shadow: var(--shadow);
-  transform: scale(1.05);
-}
-
-.carousel-slide {
-  min-width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-.carousel-slide:hover {
-  background-color: var(--accent-color);
-  color: var(--primary-bg);
-}
-
-.slide-placeholder {
-  text-align: center;
-  color: inherit;
-}
-
-.slide-title {
-  font-size: var(--font-size-2xl);
-  font-weight: 700;
-}
-
-.carousel-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background-color: var(--accent-color);
-  color: var(--primary-bg);
-  border: none;
-  width: 44px;
-  height: 44px;
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition: var(--transition);
-  border-radius: 4px;
-  z-index: 10;
-}
-
-.carousel-btn:hover {
-  opacity: 0.8;
-}
-
-.carousel-prev {
-  left: var(--spacing-lg);
-}
-
-.carousel-next {
-  right: var(--spacing-lg);
-}
-
-.carousel-indicators {
-  display: flex;
-  justify-content: center;
-  gap: var(--spacing-md);
-  margin-top: var(--spacing-lg);
-}
-
-.indicator {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: var(--border-color);
-  border: none;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.indicator.active {
-  background-color: var(--accent-color);
-  width: 30px;
-  border-radius: 5px;
-}
-
-/* ============================================
-   PROJECT DETAILS
-   ============================================ */
-
-.project-details {
-  margin-top: var(--spacing-xxl);
-}
-
-.project-detail {
-  display: none;
-  padding: var(--spacing-xl);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  background-color: var(--secondary-bg);
-  scroll-margin-top: 100px;
-  animation: fadeIn 0.3s ease;
-}
-
-.project-detail.active {
-  display: block;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.project-detail h3 {
-  margin-top: 0;
-}
-
-.project-detail p {
-  color: var(--text-secondary);
-  line-height: 1.8;
 }
 
 /* ============================================
@@ -1366,30 +1065,9 @@ h3 {
     font-size: var(--font-size-xl);
   }
 
-  .carousel-slide {
-    height: 250px;
-  }
-
-  .carousel-btn {
-    width: 36px;
-    height: 36px;
-    font-size: 1rem;
-  }
-
-  .modal-body {
-    grid-template-columns: 1fr;
-  }
-
-  .modal-close {
-    width: 36px;
-    height: 36px;
-    font-size: 1.5rem;
-  }
-
-  .slider-btn {
-    width: 36px;
-    height: 36px;
-    font-size: 1rem;
+  .carousel-controls .carousel-btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
   }
 }
 
@@ -1450,20 +1128,6 @@ h3 {
 
   .tech-item {
     padding: var(--spacing-md);
-  }
-
-  .carousel-slide {
-    height: 200px;
-  }
-
-  .slide-title {
-    font-size: var(--font-size-lg);
-  }
-
-  .carousel-btn {
-    width: 32px;
-    height: 32px;
-    font-size: 0.9rem;
   }
 
   .circular-progress {
