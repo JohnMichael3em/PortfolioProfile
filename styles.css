@@ -699,9 +699,9 @@ h3 {
 .academic-hero {
   position: relative;
   width: 100%;
-  max-width: 1200px;
-  min-height: 450px;
-  margin: 0 auto;
+  max-width: 1000px; /* Reduced slightly from 1200px so it doesn't span too wide */
+  aspect-ratio: 16 / 9; /* Locks the box into a perfect widescreen rectangle */
+  margin: 0 auto;    
   display: flex;
   align-items: center;
   justify-content: center;
@@ -712,7 +712,6 @@ h3 {
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-
 .academic-hero:hover {
   border-color: var(--accent-color);
   box-shadow: var(--shadow);
