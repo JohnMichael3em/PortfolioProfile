@@ -1067,12 +1067,21 @@ h3 {
 }
 
 /* Push to the exact left and right edges */
-.academic-hero .carousel-btn-left {
-  left: 20px; 
+/* Force arrows to the edges using their specific IDs */
+button#carouselBtnLeft {
+  position: absolute !important;
+  top: 50% !important;
+  left: 20px !important;
+  transform: translateY(-50%) !important;
+  z-index: 9999 !important;
 }
 
-.academic-hero .carousel-btn-right {
-  right: 20px; 
+button#carouselBtnRight {
+  position: absolute !important;
+  top: 50% !important;
+  right: 20px !important;
+  transform: translateY(-50%) !important;
+  z-index: 9999 !important;
 }
 
 .carousel {
