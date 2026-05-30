@@ -569,7 +569,9 @@ class AcademicProjectsManager {
         "E-Commerce/e-commerce_3.png",
         "E-Commerce/e-commerce_4.png",
       ],
-      vits: [],
+      vits: [
+        "vits1.png","vits2.png","vits3.png","vits4.png","vits5.png","vits6.png"
+      ],
       balitech: [
         "Balitech/balitech1.png",
         "Balitech/balitech2.png",
