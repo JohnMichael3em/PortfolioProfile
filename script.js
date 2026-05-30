@@ -518,7 +518,7 @@ class AcademicProjectsManager {
       sonarsight: ["Sonarsight/sonar1.jpg", "Sonarsight/sonar2.jpg", "Sonarsight/sonar3.jpg", "Sonarsight/sonar4.jpg"],
       aerofeedback: ["Aerofeedback/af1.png", "Aerofeedback/af2.png", "Aerofeedback/af3.png", "Aerofeedback/af4.png", "Aerofeedback/af5.png", "Aerofeedback/af6.png"],
       "e-commerce": ["E-Commerce/e-commerce_1.png", "E-Commerce/e-commerce_2.png", "E-Commerce/e-commerce_3.png", "E-Commerce/e-commerce_4.png"],
-      vits: [],
+      vits: ["vits1.png","vits2.png","vits3.png","vits4.png","vits5.png","vits6.png"],
       balitech: ["Balitech/balitech1.png", "Balitech/balitech2.png", "Balitech/balitech3.png", "Balitech/balitech4.png", "Balitech/balitech5.png"],
     };
     return imageMap[folder] || [];
