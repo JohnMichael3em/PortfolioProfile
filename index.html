@@ -15,7 +15,7 @@
           <a href="#hero" class="nav-link">Home</a>
           <a href="#about" class="nav-link">About</a>
           <a href="#tech-stack" class="nav-link">Skills</a>
-          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#academic-projects" class="nav-link">Projects</a>
           <a href="#contact" class="nav-link">Contact</a>
         </nav>
         <button
@@ -28,7 +28,7 @@
       </div>
     </header>
 
-    <!-- Sidebar Navigation (Mobile/Toggle) -->
+    <!-- Sidebar Navigation -->
     <aside class="sidebar" id="sidebar">
       <button
         class="sidebar-close"
@@ -41,91 +41,80 @@
         <a href="#hero" class="nav-link sidebar-nav-link">Home</a>
         <a href="#about" class="nav-link sidebar-nav-link">About</a>
         <a href="#tech-stack" class="nav-link sidebar-nav-link">Skills</a>
-        <a href="#projects" class="nav-link sidebar-nav-link">Projects</a>
+        <a href="#academic-projects" class="nav-link sidebar-nav-link"
+          >Projects</a
+        >
         <a href="#contact" class="nav-link sidebar-nav-link">Contact</a>
       </nav>
       <div class="sidebar-footer">@2026 John Michael Javines</div>
     </aside>
 
-    <!-- Overlay for Sidebar -->
+    <!-- Sidebar Overlay -->
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <!-- Hero Section -->
     <section id="hero" class="hero">
-      <div class="container">
-        <div class="hero-content">
-          <!-- Profile Section -->
-          <div class="profile-section">
-            <div class="profile-wrapper">
-              <img
-                src="profile.png"
-                alt="John Michael Javines"
-                class="profile-image"
-                id="profileImg"
-              />
-              <img src="html.png" alt="HTML" class="floating-icon icon-html" />
-              <img src="css.png" alt="CSS" class="floating-icon icon-css" />
-              <img
-                src="javascript.png"
-                alt="Java"
-                class="floating-icon icon-java"
-              />
-            </div>
-          </div>
+      <div class="hero-content">
+        <!-- Profile Section -->
+        <div class="profile-container">
+          <!-- Floating Icons -->
+          <img src="html.png" class="floating-icon" id="htmlIcon" alt="HTML" />
+          <img src="css.png" class="floating-icon" id="cssIcon" alt="CSS" />
+          <img
+            src="javascript.png"
+            class="floating-icon"
+            id="javaIcon"
+            alt="JavaScript"
+          />
 
-          <!-- Text Section -->
-          <div class="hero-text">
-            <h1>John Michael Javines</h1>
-            <div class="typing-container">
-              <span class="typing-text" id="typingText"></span
-              ><span class="cursor" id="cursor">|</span>
-            </div>
-            <div class="social-links">
-              <a
-                href="https://github.com/JohnMichael3em"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link"
-                aria-label="GitHub"
-              >
-                <span class="social-icon">GitHub</span>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/johnmichaeljavines"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link"
-                aria-label="LinkedIn"
-              >
-                <span class="social-icon">LinkedIn</span>
-              </a>
-              <a
-                href="https://facebook.com/jhnmchljvns.com.ph"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link"
-                aria-label="Facebook"
-              >
-                <span class="social-icon">Facebook</span>
-              </a>
-              <a
-                href="mailto:johnmichaeljavines@plv.edu.ph"
-                class="social-link"
-                aria-label="Email"
-              >
-                <span class="social-icon">Email</span>
-              </a>
-            </div>
+          <!-- Profile Image -->
+          <div class="profile-circle">
+            <img src="profile.png" id="profile-img" alt="Profile" />
+          </div>
+        </div>
+
+        <!-- Text Content -->
+        <div class="hero-text">
+          <h1>John Michael Javines</h1>
+          <div class="typing-container">
+            <span id="typing-text"></span>
+            <span class="cursor">|</span>
+          </div>
+          <div class="social-links">
+            <a
+              href="https://github.com/JohnMichael3em"
+              target="_blank"
+              aria-label="GitHub"
+            >
+              <img src="git.png" alt="GitHub" />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/johnmichaeljavines"
+              target="_blank"
+              aria-label="LinkedIn"
+            >
+              <img src="linkin.png" alt="LinkedIn" />
+            </a>
+            <a
+              href="https://facebook.com/jhnmchljvns.com.ph"
+              target="_blank"
+              aria-label="Facebook"
+            >
+              <img src="fb.png" alt="Facebook" />
+            </a>
+            <a href="mailto:johnmichaeljavines@plv.edu.ph" aria-label="Email">
+              <img src="outlook.png" alt="Email" />
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- About Section -->
+    <!-- About Me Section -->
     <section id="about" class="about">
-      <div class="container">
+      <div class="about-container">
         <h2>About Me</h2>
-        <p class="about-text">
+        <p>
           I am a third-year BSIT student at Pamantasan ng Lungsod ng Valenzuela
           (PLV) with a strong focus on software engineering, web development,
           UI/UX design, and QA testing. Beyond my core development skills, I
@@ -137,56 +126,87 @@
 
     <!-- Tech Stack Section -->
     <section id="tech-stack" class="tech-stack">
-      <div class="container">
+      <div class="tech-container">
         <h2>Tech Stack</h2>
         <div class="tech-grid" id="techGrid">
-          <!-- Dynamically populated by JavaScript -->
+          <!-- Tech cards will be generated by JavaScript -->
         </div>
-
-        <!-- Average Proficiency Circle -->
         <div class="average-proficiency">
-          <div class="circular-progress">
-            <svg viewBox="0 0 200 200" class="progress-ring">
+          <div class="average-chart">
+            <svg viewBox="0 0 200 200">
+              <circle class="progress-circle-bg" cx="100" cy="100" r="90" />
               <circle
+                class="progress-circle"
                 cx="100"
                 cy="100"
                 r="90"
-                class="progress-ring-bg"
-              ></circle>
-              <circle
-                cx="100"
-                cy="100"
-                r="90"
-                class="progress-ring-circle"
-                id="progressCircle"
-              ></circle>
+                id="proficiencyCircle"
+              />
             </svg>
-            <div class="progress-text">
-              <span class="progress-percentage" id="avgPercentage">55%</span>
-              <span class="progress-label">Average</span>
+            <div class="average-text">
+              <span class="average-percentage" id="averagePercentage">0%</span>
+              <span class="average-label">Average</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-      <div class="container">
-        <h2>Projects</h2>
-        <div class="projects-grid" id="projectsGrid">
-          <!-- Project cards dynamically generated by JavaScript -->
+    <!-- Academic Projects Section -->
+    <section id="academic-projects" class="academic-projects">
+      <!-- Hero Area (Top 70%) -->
+      <div class="academic-hero">
+        <div class="hero-background" id="heroBackground"></div>
+        <div class="hero-content">
+          <h2 class="hero-title" id="heroTitle">Select a Project</h2>
+          <p class="hero-description" id="heroDescription">
+            Hover over or click on a project in the carousel below to view
+            details.
+          </p>
         </div>
+      </div>
+
+      <!-- Carousel Section (Bottom 30%) -->
+      <div class="carousel-wrapper">
+        <button class="carousel-btn carousel-btn-left" id="carouselBtnLeft">
+          &#10094;
+        </button>
+        <div class="carousel-container" id="carouselContainer">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Project items will be generated by JavaScript -->
+          </div>
+        </div>
+        <button class="carousel-btn carousel-btn-right" id="carouselBtnRight">
+          &#10095;
+        </button>
       </div>
     </section>
 
-    <!-- Project Modals Container -->
-    <div id="projectModals"></div>
+    <!-- Modal/Lightbox -->
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal" id="projectModal">
+      <button class="modal-close" id="modalCloseBtn">✕</button>
+      <button class="modal-nav modal-nav-left" id="modalNavLeft">
+        &#10094;
+      </button>
+      <div class="modal-content">
+        <div class="modal-image-container">
+          <img id="modalImage" src="" alt="Project image" class="modal-image" />
+        </div>
+        <div class="modal-info">
+          <h3 class="modal-project-title" id="modalProjectTitle"></h3>
+          <p class="modal-image-counter" id="modalImageCounter"></p>
+        </div>
+      </div>
+      <button class="modal-nav modal-nav-right" id="modalNavRight">
+        &#10095;
+      </button>
+    </div>
 
     <!-- Contact Section -->
     <section id="contact" class="contact">
-      <div class="container">
-        <h2>Contact Me</h2>
+      <div class="contact-container">
+        <h2>Get In Touch</h2>
         <form class="contact-form" id="contactForm">
           <div class="form-group">
             <input
@@ -212,8 +232,24 @@
               required
             ></textarea>
           </div>
-          <button type="submit" class="submit-btn">Send Message</button>
+          <button type="submit" class="btn-submit">Send Message</button>
         </form>
+        <div class="about-description">
+          <h3>About Me</h3>
+          <p>
+            I am a third-year BSIT student at Pamantasan ng Lungsod ng
+            Valenzuela (PLV) with a strong focus on software engineering, web
+            development, UI/UX design, and QA testing. Beyond my core
+            development skills, I also possess foundational knowledge in
+            networking, Cisco technologies, network cable crimping, and system
+            troubleshooting.
+          </p>
+          <p style="margin-top: var(--spacing-lg)">
+            I'm passionate about creating intuitive and engaging digital
+            experiences while ensuring code quality and reliability. Let's
+            collaborate to bring your ideas to life!
+          </p>
+        </div>
       </div>
     </section>
 
@@ -222,6 +258,7 @@
       <p>&copy; 2026 John Michael Javines. All rights reserved.</p>
     </footer>
 
+    <!-- Scripts -->
     <script src="script.js"></script>
   </body>
 </html>

@@ -1,450 +1,693 @@
 // ============================================
-// MINIMALIST FLAT DESIGN PORTFOLIO - JAVASCRIPT
+// PORTFOLIO - COMPLETE SCRIPTS
+// Vanilla JavaScript | ES6+
 // ============================================
 
-// Tech Stack Data
-const techStack = [
-  { name: "HTML", proficiency: 80, icon: "html.png" },
-  { name: "CSS", proficiency: 70, icon: "css.png" },
-  { name: "JavaScript", proficiency: 60, icon: "javascript.png" },
-  { name: "Python", proficiency: 60, icon: "python.jpg" },
-  { name: "SQL", proficiency: 60, icon: "sql.png" },
-  { name: "MySQL", proficiency: 50, icon: "Mysql.png" },
-  { name: "PostgreSQL", proficiency: 40, icon: "Postgresql.png" },
-  { name: "Laravel", proficiency: 30, icon: "laravel.png" },
-  { name: "SQLite", proficiency: 30, icon: "Sqlite.jpg" },
-];
-
-const typingPhrases = [
-  "I'm a BSIT Student",
-  "Aspiring Front End Developer",
-  "Aspiring UI/UX Designer",
-  "Aspiring QA Tester",
-  "Aspiring QA Lead",
-];
-
-// Projects Data
-const projects = [
-  {
-    id: "sonarsight",
-    title: "SonarSight",
-    subtitle: "Audio Visualization",
-    description:
-      "A full-stack audio visualization web application built with HTML5, CSS3, and JavaScript. This project demonstrates real-time audio processing and dynamic visual representation of sound frequencies. Features include a responsive interface, smooth animations, and interactive controls for playback management.",
-    images: ["sonar1.jpg", "sonar2.jpg", "sonar3.jpg", "sonar4.jpg"],
-  },
-  {
-    id: "aerofeedback",
-    title: "AeroFeedback",
-    subtitle: "Customer Feedback System",
-    description:
-      "A modern customer feedback and review platform designed for aerospace companies. Built with React and Node.js, this system enables real-time feedback collection, automated analysis, and comprehensive reporting. Features include sentiment analysis, trend tracking, and visual analytics dashboards for actionable insights.",
-    images: ["af1.png", "af2.png", "af3.png", "af4.png", "af5.png", "af6.png"],
-  },
-  {
-    id: "ecommerce",
-    title: "E-Commerce",
-    subtitle: "Online Store Platform",
-    description:
-      "A full-featured e-commerce platform with product catalog, shopping cart, and secure payment integration. Built with modern web technologies including frontend frameworks and backend APIs. Features include inventory management, order tracking, user authentication, and responsive mobile design for seamless shopping experience.",
-    images: ["e-commerce_1.png", "e-commerce_2.png", "e-commerce_3.png", "e-commerce_4.png"],
-  },
-  {
-    id: "vits",
-    title: "VITS",
-    subtitle: "Vehicle Inspection Tracking System",
-    description:
-      "A comprehensive vehicle inspection and tracking system for fleet management. Developed with a focus on reliability and efficiency, this system manages inspection schedules, maintenance records, and compliance reports. Features include real-time notifications, automated scheduling, and detailed analytics for fleet optimization.",
-    images: ["vits_1.jpg", "vits_2.jpg", "vits_3.jpg"],
-  },
-  {
-    id: "balitech",
-    title: "Balitech",
-    subtitle: "Technology Solutions Platform",
-    description:
-      "An innovative technology solutions platform providing comprehensive IT services and consulting. Built with modern cloud technologies, this platform delivers scalable solutions for businesses of all sizes. Features include service catalog management, client collaboration tools, project tracking, and real-time communication dashboards.",
-    images: ["balitech1.png", "balitech_2.png", "balitech_3.png", "balitech_4.png", "balitech_5.png"],
-  },
-];
-
 // ============================================
-// INITIALIZATION
+// ELEMENT REFERENCES
 // ============================================
 
-document.addEventListener("DOMContentLoaded", () => {
-  initializeTheme();
-  initializeSidebar();
-  initializeScrollOpacity();
-  initializeTypingAnimation();
-  initializeTechStack();
-  initializeCircularProgress();
-  initializeProjects();
-  initializeFloatingIcons();
-  initializeContactForm();
-  initializeSmoothScrolling();
-});
+const htmlElement = document.documentElement;
+const body = document.body;
+const header = document.getElementById("header");
+const logo = document.querySelector(".logo");
+const sidebar = document.getElementById("sidebar");
+const sidebarOverlay = document.querySelector(".sidebar-overlay");
+const themeToggle = document.querySelector(".theme-toggle");
+const profileImg = document.getElementById("profile-img");
+
+// Hero elements
+const typingText = document.getElementById("typing-text");
+const cursor = document.querySelector(".cursor");
+const htmlIcon = document.getElementById("htmlIcon");
+const cssIcon = document.getElementById("cssIcon");
+const javaIcon = document.getElementById("javaIcon");
+
+// Tech stack elements
+const techGrid = document.getElementById("techGrid");
+const proficiencyCircle = document.getElementById("proficiencyCircle");
+const averagePercentage = document.getElementById("averagePercentage");
+
+// Academic projects elements
+const carouselTrack = document.getElementById("carouselTrack");
+const carouselContainer = document.getElementById("carouselContainer");
+const carouselBtnLeft = document.getElementById("carouselBtnLeft");
+const carouselBtnRight = document.getElementById("carouselBtnRight");
+const heroBackground = document.getElementById("heroBackground");
+const heroTitle = document.getElementById("heroTitle");
+const heroDescription = document.getElementById("heroDescription");
+
+// Modal elements
+const modalBackdrop = document.getElementById("modalBackdrop");
+const projectModal = document.getElementById("projectModal");
+const modalCloseBtn = document.getElementById("modalCloseBtn");
+const modalNavLeft = document.getElementById("modalNavLeft");
+const modalNavRight = document.getElementById("modalNavRight");
+const modalImage = document.getElementById("modalImage");
+const modalProjectTitle = document.getElementById("modalProjectTitle");
+const modalImageCounter = document.getElementById("modalImageCounter");
+
+// Contact elements
+const contactForm = document.getElementById("contactForm");
+const contactName = document.getElementById("contactName");
+const contactEmail = document.getElementById("contactEmail");
+const contactMessage = document.getElementById("contactMessage");
 
 // ============================================
-// THEME TOGGLE
+// THEME SYSTEM
 // ============================================
 
-function initializeTheme() {
-  const themeToggle = document.getElementById("themeToggle");
-  const htmlElement = document.documentElement;
+class ThemeManager {
+  constructor() {
+    this.currentTheme = localStorage.getItem("theme") || "dark";
+    this.init();
+  }
 
-  // Load theme from localStorage
-  const savedTheme = localStorage.getItem("theme") || "dark";
-  htmlElement.setAttribute("data-theme", savedTheme);
-  updateThemeIcon(savedTheme);
-  updateProfileImage(savedTheme);
+  init() {
+    this.applyTheme(this.currentTheme);
+    if (themeToggle) {
+      themeToggle.addEventListener("click", () => this.toggle());
+    }
+  }
 
-  themeToggle.addEventListener("click", () => {
-    const currentTheme = htmlElement.getAttribute("data-theme");
-    const newTheme = currentTheme === "light" ? "dark" : "light";
+  applyTheme(theme) {
+    htmlElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+    this.currentTheme = theme;
 
-    htmlElement.setAttribute("data-theme", newTheme);
-    localStorage.setItem("theme", newTheme);
-    updateThemeIcon(newTheme);
-    updateProfileImage(newTheme);
-  });
-}
+    // Swap profile image based on theme
+    if (profileImg) {
+      profileImg.src = theme === "light" ? "glass-profile.png" : "profile.png";
+    }
 
-function updateThemeIcon(theme) {
-  const themeToggle = document.getElementById("themeToggle");
-  themeToggle.textContent = theme === "light" ? "🌙" : "☀️";
-}
+    // Update theme toggle button text
+    if (themeToggle) {
+      themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+  }
 
-function updateProfileImage(theme) {
-  const profileImg = document.getElementById("profileImg");
-
-  if (profileImg) {
-    profileImg.src = theme === "light" ? "glass-profile.png" : "profile.png";
+  toggle() {
+    const newTheme = this.currentTheme === "dark" ? "light" : "dark";
+    this.applyTheme(newTheme);
   }
 }
 
+const themeManager = new ThemeManager();
+
 // ============================================
-// SIDEBAR TOGGLE
+// HEADER SCROLL EFFECT
 // ============================================
 
-function initializeSidebar() {
-  const logoToggle = document.getElementById("logoToggle");
-  const sidebar = document.getElementById("sidebar");
-  const sidebarClose = document.getElementById("sidebarClose");
-  const sidebarOverlay = document.querySelector(".sidebar-overlay");
-  const navMain = document.getElementById("navMain");
-  const sidebarLinks = document.querySelectorAll(".sidebar-nav-link");
-
-  // Open sidebar on logo click
-  logoToggle.addEventListener("click", () => {
-    sidebar.classList.add("active");
-    sidebarOverlay.classList.add("active");
-    navMain.style.display = "none";
-  });
-
-  // Close sidebar on close button
-  sidebarClose.addEventListener("click", closeSidebar);
-
-  // Close sidebar on overlay click
-  sidebarOverlay.addEventListener("click", closeSidebar);
-
-  // Close sidebar when clicking a link
-  sidebarLinks.forEach((link) => {
-    link.addEventListener("click", closeSidebar);
-  });
-
-  function closeSidebar() {
-    sidebar.classList.remove("active");
-    sidebarOverlay.classList.remove("active");
-    navMain.style.display = "flex";
+class HeaderManager {
+  constructor() {
+    window.addEventListener("scroll", () => this.handleScroll());
   }
-}
 
-// ============================================
-// SCROLL OPACITY EFFECT
-// ============================================
-
-function initializeScrollOpacity() {
-  const header = document.getElementById("header");
-  const sidebar = document.getElementById("sidebar");
-
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 0) {
+  handleScroll() {
+    const scrollPosition = window.scrollY;
+    if (scrollPosition > 50) {
       header.classList.add("scroll-transparent");
-      if (sidebar.classList.contains("active")) {
-        sidebar.classList.add("scroll-transparent");
-      }
     } else {
       header.classList.remove("scroll-transparent");
-      if (sidebar.classList.contains("active")) {
-        sidebar.classList.remove("scroll-transparent");
-      }
     }
-  });
+  }
 }
+
+const headerManager = new HeaderManager();
+
+// ============================================
+// SIDEBAR MANAGEMENT
+// ============================================
+
+class SidebarManager {
+  constructor() {
+    this.isOpen = false;
+    this.init();
+  }
+
+  init() {
+    // Logo click to toggle sidebar
+    if (logo) {
+      logo.addEventListener("click", () => this.toggle());
+    }
+
+    // Close button
+    const closeBtn = document.querySelector(".sidebar-close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => this.close());
+    }
+
+    // Overlay click to close
+    if (sidebarOverlay) {
+      sidebarOverlay.addEventListener("click", () => this.close());
+    }
+
+    // Nav links click to close
+    const navLinks = document.querySelectorAll(".sidebar-nav-link");
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => this.close());
+    });
+  }
+
+  toggle() {
+    if (this.isOpen) {
+      this.close();
+    } else {
+      this.open();
+    }
+  }
+
+  open() {
+    if (sidebar) sidebar.classList.add("active");
+    if (sidebarOverlay) sidebarOverlay.classList.add("active");
+    header.classList.add("sidebar-open");
+    this.isOpen = true;
+  }
+
+  close() {
+    if (sidebar) sidebar.classList.remove("active");
+    if (sidebarOverlay) sidebarOverlay.classList.remove("active");
+    header.classList.remove("sidebar-open");
+    this.isOpen = false;
+  }
+}
+
+const sidebarManager = new SidebarManager();
 
 // ============================================
 // TYPING ANIMATION
 // ============================================
 
-function initializeTypingAnimation() {
-  const typingContainer = document.querySelector(".typing-container");
-  let phraseIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  let currentPhrase = "";
+class TypingAnimation {
+  constructor() {
+    this.phrases = [
+      "I'm a BSIT Student",
+      "Aspiring Front End Developer",
+      "Aspiring UI/UX Designer",
+      "QA Tester",
+    ];
+    this.currentPhrase = 0;
+    this.currentChar = 0;
+    this.isDeleting = false;
+    this.speed = 100;
+    this.delayBetweenPhrases = 2000;
+    this.startTyping();
+  }
 
-  function typeText() {
-    const phrase = typingPhrases[phraseIndex];
+  startTyping() {
+    setTimeout(() => this.type(), 500);
+  }
 
-    if (isDeleting) {
-      charIndex--;
-      currentPhrase = phrase.substring(0, charIndex);
-      if (charIndex === 0) {
-        isDeleting = false;
-        phraseIndex = (phraseIndex + 1) % typingPhrases.length;
-      }
-      typingContainer.innerHTML = `<span class="typing-text">${currentPhrase}</span><span class="cursor"></span>`;
-      setTimeout(typeText, 100);
-    } else {
-      charIndex++;
-      currentPhrase = phrase.substring(0, charIndex);
-      typingContainer.innerHTML = `<span class="typing-text">${currentPhrase}</span><span class="cursor"></span>`;
+  type() {
+    const phrase = this.phrases[this.currentPhrase];
 
-      if (charIndex === phrase.length) {
-        setTimeout(() => {
-          isDeleting = true;
-          typeText();
-        }, 2000); // Pause before deleting
+    if (!this.isDeleting) {
+      // Typing
+      if (this.currentChar < phrase.length) {
+        typingText.textContent = phrase.substring(0, this.currentChar + 1);
+        this.currentChar++;
+        setTimeout(() => this.type(), this.speed);
       } else {
-        setTimeout(typeText, 100);
+        // Finished typing, wait then start deleting
+        this.isDeleting = true;
+        setTimeout(() => this.type(), this.delayBetweenPhrases);
+      }
+    } else {
+      // Deleting
+      if (this.currentChar > 0) {
+        typingText.textContent = phrase.substring(0, this.currentChar - 1);
+        this.currentChar--;
+        setTimeout(() => this.type(), this.speed / 2);
+      } else {
+        // Finished deleting, move to next phrase
+        this.isDeleting = false;
+        this.currentPhrase = (this.currentPhrase + 1) % this.phrases.length;
+        setTimeout(() => this.type(), 500);
+      }
+    }
+  }
+}
+
+const typing = new TypingAnimation();
+
+// ============================================
+// FLOATING ICONS & CLICK HANDLERS
+// ============================================
+
+class FloatingIconsManager {
+  constructor() {
+    this.init();
+  }
+
+  init() {
+    const icons = [htmlIcon, cssIcon, javaIcon];
+    icons.forEach((icon) => {
+      if (icon) {
+        icon.addEventListener("click", () => this.scrollToTechStack());
+      }
+    });
+  }
+
+  scrollToTechStack() {
+    const techStackSection = document.getElementById("tech-stack");
+    if (techStackSection) {
+      techStackSection.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+}
+
+const floatingIcons = new FloatingIconsManager();
+
+// ============================================
+// TECH STACK
+// ============================================
+
+class TechStackManager {
+  constructor() {
+    this.techItems = [
+      {
+        name: "HTML",
+        proficiency: 80,
+        icon: "html.png",
+        description: "Expert in semantic HTML5",
+      },
+      {
+        name: "CSS",
+        proficiency: 70,
+        icon: "css.png",
+        description: "Proficient in responsive design",
+      },
+      {
+        name: "JavaScript",
+        proficiency: 60,
+        icon: "javascript.png",
+        description: "Intermediate ES6+ skills",
+      },
+      {
+        name: "Python",
+        proficiency: 60,
+        icon: "python.png",
+        description: "Comfortable with backend tasks",
+      },
+      {
+        name: "SQL",
+        proficiency: 60,
+        icon: "sql.png",
+        description: "Database query expertise",
+      },
+      {
+        name: "MySQL",
+        proficiency: 50,
+        icon: "Mysql.png",
+        description: "Database management",
+      },
+      {
+        name: "PostgreSQL",
+        proficiency: 40,
+        icon: "Postgresql.png",
+        description: "Advanced SQL concepts",
+      },
+      {
+        name: "Laravel",
+        proficiency: 30,
+        icon: "laravel.png",
+        description: "Web framework basics",
+      },
+      {
+        name: "SQLite",
+        proficiency: 30,
+        icon: "sqlite.png",
+        description: "Embedded database",
+      },
+    ];
+    this.init();
+  }
+
+  init() {
+    this.renderTechCards();
+    this.calculateAverageProficiency();
+  }
+
+  renderTechCards() {
+    if (!techGrid) return;
+
+    techGrid.innerHTML = "";
+    this.techItems.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "tech-card";
+      card.innerHTML = `
+        <div class="tech-card-front">
+          <img src="${item.icon}" alt="${item.name}" style="width: 60px; height: 60px; object-fit: contain;">
+          <div class="tech-name">${item.name}</div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${item.proficiency}%"></div>
+          </div>
+          <div style="font-size: 0.85rem; color: var(--accent-color); font-weight: 600;">${item.proficiency}%</div>
+        </div>
+        <div class="tech-card-back">
+          <span>${item.description}</span>
+        </div>
+      `;
+
+      card.addEventListener("click", () => this.flipCard(card));
+      card.addEventListener("mouseenter", () => this.flipCard(card));
+      card.addEventListener("mouseleave", () => this.unflipCard(card));
+
+      techGrid.appendChild(card);
+    });
+  }
+
+  flipCard(card) {
+    card.classList.add("flipped");
+  }
+
+  unflipCard(card) {
+    card.classList.remove("flipped");
+  }
+
+  calculateAverageProficiency() {
+    const average = Math.round(
+      this.techItems.reduce((sum, item) => sum + item.proficiency, 0) /
+        this.techItems.length,
+    );
+
+    if (averagePercentage) {
+      averagePercentage.textContent = `${average}%`;
+    }
+
+    // Update circular progress
+    if (proficiencyCircle) {
+      const circumference = 2 * Math.PI * 90; // radius is 90
+      const strokeDashoffset = circumference - (average / 100) * circumference;
+      proficiencyCircle.style.strokeDashoffset = strokeDashoffset;
+    }
+  }
+}
+
+const techStack = new TechStackManager();
+
+// ============================================
+// ACADEMIC PROJECTS (CAROUSEL & MODAL)
+// ============================================
+
+class AcademicProjectsManager {
+  constructor() {
+    this.projects = [
+      {
+        name: "SonarSight",
+        description: "Advanced sonar visualization system",
+        folder: "sonarsight",
+        color: "#1e3a5f",
+      },
+      {
+        name: "AeroFeedback",
+        description: "Aerodynamic feedback analysis tool",
+        folder: "aerofeedback",
+        color: "#2d5a3d",
+      },
+      {
+        name: "E-Commerce",
+        description: "Full-stack e-commerce platform",
+        folder: "e-commerce",
+        color: "#3d3a5a",
+      },
+      {
+        name: "VITS",
+        description: "Vehicle information tracking system",
+        folder: "vits",
+        color: "#5a3d2d",
+      },
+      {
+        name: "Balitech",
+        description: "Tourism technology solution",
+        folder: "balitech",
+        color: "#3d5a4d",
+      },
+    ];
+
+    this.currentProjectIndex = 0;
+    this.currentImageIndex = 0;
+    this.projectImages = {};
+    this.init();
+  }
+
+  init() {
+    this.renderCarousel();
+    this.setupCarouselButtons();
+    this.setupModalButtons();
+    this.setupKeyboardShortcuts();
+    this.updateHeroArea();
+  }
+
+  renderCarousel() {
+    if (!carouselTrack) return;
+
+    carouselTrack.innerHTML = "";
+    this.projects.forEach((project, index) => {
+      const item = document.createElement("div");
+      item.className = `carousel-item ${index === 0 ? "active" : ""}`;
+      item.innerHTML = `
+        <div style="width: 100%; height: 100%; background: linear-gradient(to right, ${project.color}, rgba(0,0,0,0.3)); display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; font-weight: bold; padding: var(--spacing-lg);">
+          <h3 style="font-size: 1.5rem; margin-bottom: var(--spacing-md);">${project.name}</h3>
+          <p style="font-size: 0.9rem; text-align: center; font-weight: normal;">${project.description}</p>
+        </div>
+      `;
+      item.addEventListener("click", () => this.selectProject(index));
+      carouselTrack.appendChild(item);
+    });
+  }
+
+  setupCarouselButtons() {
+    if (carouselBtnLeft) {
+      carouselBtnLeft.addEventListener("click", () => this.previousProject());
+    }
+    if (carouselBtnRight) {
+      carouselBtnRight.addEventListener("click", () => this.nextProject());
+    }
+  }
+
+  startAutoRotation() {
+    // Auto-rotate carousel every 4 seconds
+    setInterval(() => {
+      this.nextProject();
+    }, 4000);
+  }
+
+  selectProject(index) {
+    this.currentProjectIndex = index;
+    this.currentImageIndex = 0;
+    this.updateCarouselUI();
+    this.updateHeroArea();
+    this.preloadProjectImages();
+  }
+
+  previousProject() {
+    this.currentProjectIndex =
+      (this.currentProjectIndex - 1 + this.projects.length) %
+      this.projects.length;
+    this.currentImageIndex = 0;
+    this.updateCarouselUI();
+    this.updateHeroArea();
+  }
+
+  nextProject() {
+    this.currentProjectIndex =
+      (this.currentProjectIndex + 1) % this.projects.length;
+    this.currentImageIndex = 0;
+    this.updateCarouselUI();
+    this.updateHeroArea();
+  }
+
+  updateCarouselUI() {
+    const items = document.querySelectorAll(".carousel-item");
+    items.forEach((item, index) => {
+      if (index === this.currentProjectIndex) {
+        item.classList.add("active");
+      } else {
+        item.classList.remove("active");
+      }
+    });
+  }
+
+  updateHeroArea() {
+    const project = this.projects[this.currentProjectIndex];
+    if (heroBackground) {
+      heroBackground.style.backgroundColor = project.color;
+    }
+    if (heroTitle) {
+      heroTitle.textContent = project.name;
+    }
+    if (heroDescription) {
+      heroDescription.textContent = project.description;
+    }
+  }
+
+  preloadProjectImages() {
+    const folder = this.projects[this.currentProjectIndex].folder;
+    this.projectImages[folder] = this.projectImages[folder] || [];
+  }
+
+  async openModal() {
+    const project = this.projects[this.currentProjectIndex];
+    const folder = project.folder;
+
+    if (
+      !this.projectImages[folder] ||
+      this.projectImages[folder].length === 0
+    ) {
+      this.projectImages[folder] = await this.loadProjectImages(folder);
+    }
+
+    this.currentImageIndex = 0;
+    this.showModalImage();
+    if (projectModal) projectModal.classList.add("active");
+    if (modalBackdrop) modalBackdrop.classList.add("active");
+    document.body.style.overflow = "hidden";
+  }
+
+  async loadProjectImages(folder) {
+    // Using actual folder and file names from the project directories
+    const imageMap = {
+      sonarsight: [
+        "Sonarsight/sonar1.jpg",
+        "Sonarsight/sonar2.jpg",
+        "Sonarsight/sonar3.jpg",
+        "Sonarsight/sonar4.jpg",
+      ],
+      aerofeedback: [
+        "Aerofeedback/af1.png",
+        "Aerofeedback/af2.png",
+        "Aerofeedback/af3.png",
+        "Aerofeedback/af4.png",
+        "Aerofeedback/af5.png",
+        "Aerofeedback/af6.png",
+      ],
+      "e-commerce": [
+        "E-Commerce/e-commerce_1.png",
+        "E-Commerce/e-commerce_2.png",
+        "E-Commerce/e-commerce_3.png",
+        "E-Commerce/e-commerce_4.png",
+      ],
+      vits: [],
+      balitech: [
+        "Balitech/balitech1.png",
+        "Balitech/balitech2.png",
+        "Balitech/balitech3.png",
+        "Balitech/balitech4.png",
+        "Balitech/balitech5.png",
+      ],
+    };
+
+    return imageMap[folder] || [];
+  }
+
+  closeModal() {
+    if (projectModal) projectModal.classList.remove("active");
+    if (modalBackdrop) modalBackdrop.classList.remove("active");
+    document.body.style.overflow = "auto";
+  }
+
+  showModalImage() {
+    const project = this.projects[this.currentProjectIndex];
+    const folder = project.folder;
+    const images = this.projectImages[folder] || [];
+
+    if (images.length > 0) {
+      const imagePath = images[this.currentImageIndex];
+      if (modalImage) {
+        modalImage.src = imagePath;
+      }
+      if (modalProjectTitle) {
+        modalProjectTitle.textContent = project.name;
+      }
+      if (modalImageCounter) {
+        modalImageCounter.textContent = `Image ${this.currentImageIndex + 1} of ${images.length}`;
       }
     }
   }
 
-  typeText();
-}
+  nextImage() {
+    const project = this.projects[this.currentProjectIndex];
+    const folder = project.folder;
+    const images = this.projectImages[folder] || [];
 
-// ============================================
-// TECH STACK GRID
-// ============================================
+    if (images.length > 0) {
+      this.currentImageIndex = (this.currentImageIndex + 1) % images.length;
+      this.showModalImage();
+    }
+  }
 
-function initializeTechStack() {
-  const techGrid = document.getElementById("techGrid");
+  previousImage() {
+    const project = this.projects[this.currentProjectIndex];
+    const folder = project.folder;
+    const images = this.projectImages[folder] || [];
 
-  techStack.forEach((tech) => {
-    const techItem = document.createElement("div");
-    techItem.className = "tech-item";
-    techItem.innerHTML = `
-            <img src="${tech.icon}" alt="${tech.name}" class="tech-icon">
-            <h3>${tech.name}</h3>
-            <div class="proficiency-bar">
-                <div class="proficiency-fill" style="width: ${tech.proficiency}%"></div>
-            </div>
-            <div class="proficiency-text">${tech.proficiency}%</div>
-        `;
-    techGrid.appendChild(techItem);
-  });
-}
+    if (images.length > 0) {
+      this.currentImageIndex =
+        (this.currentImageIndex - 1 + images.length) % images.length;
+      this.showModalImage();
+    }
+  }
 
-// ============================================
-// CIRCULAR PROGRESS
-// ============================================
+  setupModalButtons() {
+    if (modalCloseBtn) {
+      modalCloseBtn.addEventListener("click", () => this.closeModal());
+    }
+    if (modalBackdrop) {
+      modalBackdrop.addEventListener("click", () => this.closeModal());
+    }
+    if (modalNavLeft) {
+      modalNavLeft.addEventListener("click", () => this.previousImage());
+    }
+    if (modalNavRight) {
+      modalNavRight.addEventListener("click", () => this.nextImage());
+    }
 
-function initializeCircularProgress() {
-  updateCircularProgress();
-}
+    // Add click listener to carousel items to open modal
+    const carouselItems = document.querySelectorAll(".carousel-item");
+    carouselItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        // Single click opens modal
+        this.openModal();
+      });
+    });
+  }
 
-function updateCircularProgress() {
-  const avgProficiency = calculateAverageProficiency();
-  const circle = document.getElementById("progressCircle");
-  const percentage = document.getElementById("avgPercentage");
-
-  if (circle) {
-    const radius = circle.r.baseVal.value;
-    const circumference = radius * 2 * Math.PI;
-    const offset = circumference - (avgProficiency / 100) * circumference;
-
-    circle.style.strokeDashoffset = offset;
-    percentage.textContent = `${avgProficiency}%`;
+  setupKeyboardShortcuts() {
+    document.addEventListener("keydown", (e) => {
+      if (projectModal && projectModal.classList.contains("active")) {
+        if (e.key === "Escape") this.closeModal();
+        if (e.key === "ArrowLeft") this.previousImage();
+        if (e.key === "ArrowRight") this.nextImage();
+      }
+    });
   }
 }
 
-function calculateAverageProficiency() {
-  const total = techStack.reduce((sum, tech) => sum + tech.proficiency, 0);
-  return Math.round(total / techStack.length);
-}
-
-// ============================================
-// PROJECTS & MODALS
-// ============================================
-
-function initializeProjects() {
-  renderProjectsGrid();
-  renderProjectModals();
-  setupModalListeners();
-}
-
-function renderProjectsGrid() {
-  const projectsGrid = document.getElementById("projectsGrid");
-  projectsGrid.innerHTML = "";
-
-  projects.forEach((project) => {
-    const projectCard = document.createElement("div");
-    projectCard.className = "project-card";
-    projectCard.innerHTML = `
-      <div class="project-card-content">
-        <h3>${project.title}</h3>
-        <p>${project.subtitle}</p>
-        <button class="project-btn" data-project-id="${project.id}">View Details</button>
-      </div>
-    `;
-    projectsGrid.appendChild(projectCard);
-  });
-}
-
-function renderProjectModals() {
-  const modalsContainer = document.getElementById("projectModals");
-  modalsContainer.innerHTML = "";
-
-  projects.forEach((project) => {
-    const modal = document.createElement("div");
-    modal.className = "project-modal";
-    modal.id = `modal-${project.id}`;
-    modal.innerHTML = `
-      <div class="modal-backdrop" data-project-id="${project.id}"></div>
-      <div class="modal-content">
-        <button class="modal-close" data-project-id="${project.id}">✕</button>
-        
-        <div class="modal-body">
-          <div class="modal-left">
-            <div class="project-slider">
-              <div class="slider-images" id="slider-${project.id}">
-                ${project.images
-                  .map(
-                    (img, idx) => `
-                  <img src="${img}" alt="${project.title} ${idx + 1}" class="${idx === 0 ? "active" : ""}">
-                `,
-                  )
-                  .join("")}
-              </div>
-              <button class="slider-btn slider-prev" data-project-id="${project.id}">❮</button>
-              <button class="slider-btn slider-next" data-project-id="${project.id}">❯</button>
-            </div>
-          </div>
-          
-          <div class="modal-right">
-            <h2>${project.title}</h2>
-            <p class="project-subtitle">${project.subtitle}</p>
-            <p class="project-description">${project.description}</p>
-          </div>
-        </div>
-      </div>
-    `;
-    modalsContainer.appendChild(modal);
-  });
-}
-
-function setupModalListeners() {
-  // Open modal
-  document.querySelectorAll(".project-btn").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      const projectId = e.target.dataset.projectId;
-      openModal(projectId);
-    });
-  });
-
-  // Close modal - X button
-  document.querySelectorAll(".modal-close").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      const projectId = e.target.dataset.projectId;
-      closeModal(projectId);
-    });
-  });
-
-  // Close modal - backdrop click
-  document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-    backdrop.addEventListener("click", (e) => {
-      const projectId = e.target.dataset.projectId;
-      closeModal(projectId);
-    });
-  });
-
-  // Image slider navigation
-  document.querySelectorAll(".slider-next").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      const projectId = e.target.dataset.projectId;
-      advanceSlide(projectId, 1);
-    });
-  });
-
-  document.querySelectorAll(".slider-prev").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      const projectId = e.target.dataset.projectId;
-      advanceSlide(projectId, -1);
-    });
-  });
-}
-
-function openModal(projectId) {
-  const modal = document.getElementById(`modal-${projectId}`);
-  if (modal) {
-    modal.classList.add("active");
-    document.body.style.overflow = "hidden";
-  }
-}
-
-function closeModal(projectId) {
-  const modal = document.getElementById(`modal-${projectId}`);
-  if (modal) {
-    modal.classList.remove("active");
-    document.body.style.overflow = "auto";
-  }
-}
-
-function advanceSlide(projectId, direction) {
-  const sliderContainer = document.getElementById(`slider-${projectId}`);
-  const images = sliderContainer.querySelectorAll("img");
-  const activeIndex = Array.from(images).findIndex((img) =>
-    img.classList.contains("active"),
-  );
-
-  let newIndex = activeIndex + direction;
-  if (newIndex >= images.length) newIndex = 0;
-  if (newIndex < 0) newIndex = images.length - 1;
-
-  images.forEach((img) => img.classList.remove("active"));
-  images[newIndex].classList.add("active");
-}
-
-// ============================================
-// FLOATING ICONS
-// ============================================
-
-function initializeFloatingIcons() {
-  const floatingIcons = document.querySelectorAll(".floating-icon");
-
-  floatingIcons.forEach((icon) => {
-    icon.addEventListener("click", () => {
-      document
-        .getElementById("tech-stack")
-        .scrollIntoView({ behavior: "smooth" });
-    });
-  });
-}
+const academicProjects = new AcademicProjectsManager();
+academicProjects.startAutoRotation();
 
 // ============================================
 // CONTACT FORM
 // ============================================
 
-function initializeContactForm() {
-  const contactForm = document.getElementById("contactForm");
+class ContactFormManager {
+  constructor() {
+    this.init();
+  }
 
-  contactForm.addEventListener("submit", async (e) => {
+  init() {
+    if (contactForm) {
+      contactForm.addEventListener("submit", (e) => this.handleSubmit(e));
+    }
+  }
+
+  handleSubmit(e) {
     e.preventDefault();
 
-    const name = document.getElementById("contactName").value.trim();
-    const email = document.getElementById("contactEmail").value.trim();
-    const message = document.getElementById("contactMessage").value.trim();
+    const name = contactName.value.trim();
+    const email = contactEmail.value.trim();
+    const message = contactMessage.value.trim();
 
     // Validate fields
     if (!name || !email || !message) {
@@ -452,65 +695,75 @@ function initializeContactForm() {
       return;
     }
 
-    if (!isValidEmail(email)) {
+    if (!this.isValidEmail(email)) {
       alert("Please enter a valid email address.");
       return;
     }
 
-    // Submit using Formspree
-    const formData = new FormData();
-    formData.append("name", name);
-    formData.append("email", email);
-    formData.append("message", message);
+    // Create mailto link for sending email
+    const subject = encodeURIComponent("Portfolio Contact Message");
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+    );
+    const mailtoLink = `mailto:johnmichaeljavines@plv.edu.ph?subject=${subject}&body=${body}`;
 
-    try {
-      const response = await fetch("https://formspree.io/f/xyzabrpk", {
-        method: "POST",
-        body: formData,
-        headers: {
-          Accept: "application/json",
-        },
-      });
+    // Open default email client
+    window.location.href = mailtoLink;
 
-      if (response.ok) {
-        alert("Message sent successfully! Thank you for contacting me.");
-        contactForm.reset();
-      } else {
-        alert("There was an error sending your message. Please try again.");
-      }
-    } catch (error) {
-      console.error("Error:", error);
-      alert("There was an error sending your message. Please try again.");
-    }
-  });
+    // Show confirmation and reset form
+    alert(
+      "Thank you for your message! Your email client will open to send the message.",
+    );
+    contactForm.reset();
+  }
+
+  isValidEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  }
 }
 
-function isValidEmail(email) {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
-}
+const contactFormManager = new ContactFormManager();
 
 // ============================================
 // SMOOTH SCROLLING
 // ============================================
 
-function initializeSmoothScrolling() {
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", function (e) {
-      const href = this.getAttribute("href");
+class SmoothScrollManager {
+  constructor() {
+    this.init();
+  }
 
-      // Don't prevent default for the logo
-      if (href !== "#" && !this.classList.contains("logo")) {
-        const targetElement = document.querySelector(href);
+  init() {
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        const href = anchor.getAttribute("href");
 
-        if (targetElement) {
+        if (href !== "#") {
           e.preventDefault();
-          targetElement.scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          });
+          const targetElement = document.querySelector(href);
+
+          if (targetElement) {
+            targetElement.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
         }
-      }
+      });
     });
-  });
+  }
 }
+
+const smoothScrollManager = new SmoothScrollManager();
+
+// ============================================
+// INITIALIZATION
+// ============================================
+
+document.addEventListener("DOMContentLoaded", () => {
+  console.log("✅ Portfolio loaded successfully!");
+  console.log("🎨 Current theme:", themeManager.currentTheme);
+  console.log("📊 Tech stack items:", techStack.techItems.length);
+  console.log("🎬 Academic projects:", academicProjects.projects.length);
+});

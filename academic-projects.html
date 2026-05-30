@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academic Projects - Portfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="academic-projects.css" />
+  </head>
+  <body>
+    <!-- Header Navigation -->
+    <header class="header" id="header">
+      <div class="header-container">
+        <div class="logo" id="logoToggle">JM</div>
+        <nav class="nav-main" id="navMain">
+          <a href="#hero" class="nav-link">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#tech-stack" class="nav-link">Skills</a>
+          <a href="#academic-projects" class="nav-link">Academic</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle dark/light mode"
+        >
+          <span class="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Academic Projects Section -->
+    <section id="academic-projects" class="academic-projects">
+      <!-- Hero Area (Top 70%) -->
+      <div class="academic-hero">
+        <!-- Background Image/Overlay -->
+        <div class="hero-background" id="heroBackground"></div>
+
+        <!-- Hero Content (Left Side) -->
+        <div class="hero-content">
+          <h2 class="hero-title" id="heroTitle">Select a Project</h2>
+          <p class="hero-year" id="heroYear"></p>
+          <p class="hero-description" id="heroDescription">
+            Hover over or click on a project in the carousel below to view
+            details.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" id="heroCtaBtn" style="display: none">
+              View Project
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel Section (Bottom 30%) -->
+      <div class="carousel-wrapper">
+        <!-- Left Scroll Button -->
+        <button
+          class="carousel-btn carousel-btn-left"
+          id="carouselBtnLeft"
+          aria-label="Scroll carousel left"
+        >
+          &#10094;
+        </button>
+
+        <!-- Carousel Container -->
+        <div class="carousel-container" id="carouselContainer">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Project Thumbnails will be inserted here by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Right Scroll Button -->
+        <button
+          class="carousel-btn carousel-btn-right"
+          id="carouselBtnRight"
+          aria-label="Scroll carousel right"
+        >
+          &#10095;
+        </button>
+      </div>
+    </section>
+
+    <!-- Modal/Lightbox -->
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal" id="projectModal">
+      <!-- Close Button -->
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+        ✕
+      </button>
+
+      <!-- Back/Left Navigation -->
+      <button
+        class="modal-nav modal-nav-left"
+        id="modalNavLeft"
+        aria-label="Previous image"
+      >
+        &#10094;
+      </button>
+
+      <!-- Modal Content -->
+      <div class="modal-content">
+        <div class="modal-image-container" id="modalImageContainer">
+          <!-- Image will be inserted here by JavaScript -->
+          <img id="modalImage" src="" alt="Project image" class="modal-image" />
+        </div>
+        <div class="modal-info">
+          <h3 class="modal-project-title" id="modalProjectTitle"></h3>
+          <p class="modal-image-counter" id="modalImageCounter"></p>
+        </div>
+      </div>
+
+      <!-- Next/Right Navigation -->
+      <button
+        class="modal-nav modal-nav-right"
+        id="modalNavRight"
+        aria-label="Next image"
+      >
+        &#10095;
+      </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="academic-projects.js"></script>
+  </body>
+</html>

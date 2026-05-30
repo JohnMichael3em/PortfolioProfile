@@ -1,0 +1,157 @@
+<!-- 
+  ACADEMIC PROJECTS SECTION - READY TO INTEGRATE
+  
+  This is the complete section markup extracted from academic-projects.html.
+  Copy this entire block into your main index.html file where you want the 
+  Academic Projects section to appear.
+  
+  Prerequisites:
+  1. academic-projects.css must be linked in your <head>
+  2. academic-projects.js must be loaded before </body>
+  3. Make sure your main styles.css is loaded first
+-->
+
+<!-- Academic Projects Section -->
+<section id="academic-projects" class="academic-projects">
+  <!-- Hero Area (Top 70%) -->
+  <div class="academic-hero">
+    <!-- Background Image/Overlay -->
+    <div class="hero-background" id="heroBackground"></div>
+
+    <!-- Hero Content (Left Side) -->
+    <div class="hero-content">
+      <h2 class="hero-title" id="heroTitle">Select a Project</h2>
+      <p class="hero-year" id="heroYear"></p>
+      <p class="hero-description" id="heroDescription">
+        Hover over or click on a project in the carousel below to view details.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" id="heroCtaBtn" style="display: none">
+          View Project
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carousel Section (Bottom 30%) -->
+  <div class="carousel-wrapper">
+    <!-- Left Scroll Button -->
+    <button
+      class="carousel-btn carousel-btn-left"
+      id="carouselBtnLeft"
+      aria-label="Scroll carousel left"
+    >
+      &#10094;
+    </button>
+
+    <!-- Carousel Container -->
+    <div class="carousel-container" id="carouselContainer">
+      <div class="carousel-track" id="carouselTrack">
+        <!-- Project Thumbnails will be inserted here by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Right Scroll Button -->
+    <button
+      class="carousel-btn carousel-btn-right"
+      id="carouselBtnRight"
+      aria-label="Scroll carousel right"
+    >
+      &#10095;
+    </button>
+  </div>
+</section>
+
+<!-- Modal/Lightbox -->
+<div class="modal-backdrop" id="modalBackdrop"></div>
+<div class="modal" id="projectModal">
+  <!-- Close Button -->
+  <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+    ✕
+  </button>
+
+  <!-- Back/Left Navigation -->
+  <button
+    class="modal-nav modal-nav-left"
+    id="modalNavLeft"
+    aria-label="Previous image"
+  >
+    &#10094;
+  </button>
+
+  <!-- Modal Content -->
+  <div class="modal-content">
+    <div class="modal-image-container" id="modalImageContainer">
+      <!-- Image will be inserted here by JavaScript -->
+      <img id="modalImage" src="" alt="Project image" class="modal-image" />
+    </div>
+    <div class="modal-info">
+      <h3 class="modal-project-title" id="modalProjectTitle"></h3>
+      <p class="modal-image-counter" id="modalImageCounter"></p>
+    </div>
+  </div>
+
+  <!-- Next/Right Navigation -->
+  <button
+    class="modal-nav modal-nav-right"
+    id="modalNavRight"
+    aria-label="Next image"
+  >
+    &#10095;
+  </button>
+</div>
+
+<!-- 
+  INTEGRATION STEPS:
+  
+  1. Add this to your <head>:
+     <link rel="stylesheet" href="academic-projects.css" />
+  
+  2. Copy the section markup above into your main index.html
+  
+  3. Add this before </body>:
+     <script src="academic-projects.js"></script>
+  
+  4. Update your navigation to include:
+     <a href="#academic-projects" class="nav-link">Academic</a>
+  
+  5. Add placeholder images to your portfolio root:
+     - sonarsight_1.jpg, sonarsight_2.jpg, sonarsight_3.jpg
+     - aerofeedback_1.jpg, aerofeedback_2.jpg, aerofeedback_3.jpg
+     - ecommerce_1.jpg, ecommerce_2.jpg, ecommerce_3.jpg
+     - vits_1.jpg, vits_2.jpg, vits_3.jpg
+     - balitech_1.jpg, balitech_2.jpg, balitech_3.jpg
+  
+  CUSTOMIZATION:
+  
+  To add/modify projects, edit the projects array in academic-projects.js:
+  
+  this.projects = [
+    {
+      id: 'project-slug',
+      name: 'Project Name',
+      year: 2024,
+      description: 'Project description',
+      color: '#1e3a5f',
+      images: ['image1.jpg', 'image2.jpg', 'image3.jpg'],
+    },
+    // ... add more
+  ];
+  
+  All colors automatically inherit from your main portfolio's CSS variables
+  (--accent-color, --primary-bg, --text-primary, etc.)
+  
+  TESTING:
+  
+  After integration, verify:
+  - Section appears between other portfolio sections
+  - Hero area updates when hovering projects
+  - Carousel scrolls with buttons
+  - Carousel responds to mouse drag
+  - Clicking projects opens modal
+  - Modal navigation works
+  - Light/Dark mode works
+  - Responsive design on mobile
+  
+  For detailed documentation, see ACADEMIC_PROJECTS_README.md
+-->
