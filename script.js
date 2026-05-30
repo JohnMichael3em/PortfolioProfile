@@ -184,7 +184,8 @@ class TypingAnimation {
       "I'm a BSIT Student",
       "Aspiring Front End Developer",
       "Aspiring UI/UX Designer",
-      "QA Tester",
+      "Aspiring QA Tester",
+       "Aspiring QA Lead",
     ];
     this.currentPhrase = 0;
     this.currentChar = 0;
@@ -316,7 +317,7 @@ class TechStackManager {
       {
         name: "SQLite",
         proficiency: 30,
-        icon: "sqlite.png",
+        icon: "Sqlite.png",
         description: "Embedded database",
       },
     ];
@@ -395,7 +396,7 @@ class AcademicProjectsManager {
     this.projects = [
       {
         name: "SonarSight",
-        description: "Advanced sonar visualization system",
+        description: "An AI-Powered Mobile System That Detects Currency and Has a Built-in TTS for Visually Impaired",
         folder: "sonarsight",
         color: "#1e3a5f",
       },
