@@ -309,7 +309,7 @@ class TechStackManager {
       {
         name: "SQLite",
         proficiency: 30,
-        icon: "sqlite.png",
+        icon: "Sqlite.png",
         description: "Embedded database",
       },
     ];
