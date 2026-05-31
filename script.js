@@ -367,20 +367,34 @@ class TechStackManager {
   }
 
   calculateAverageProficiency() {
+    // Calculate the average proficiency
     const average = Math.round(
       this.techItems.reduce((sum, item) => sum + item.proficiency, 0) /
         this.techItems.length,
     );
 
+    // Update the percentage text
     if (averagePercentage) {
       averagePercentage.textContent = `${average}%`;
     }
 
-    // Update circular progress
+    // Update the circular progress bar
     if (proficiencyCircle) {
-      const circumference = 2 * Math.PI * 90; // radius is 90
-      const strokeDashoffset = circumference - (average / 100) * circumference;
-      proficiencyCircle.style.strokeDashoffset = strokeDashoffset;
+      // SVG circle radius is 90px (as per viewBox="0 0 200 200" with cx="100" cy="100" r="90")
+      const radius = 90;
+      const circumference = 2 * Math.PI * radius; // ~565.48px
+
+      // Calculate the offset: start at full (empty), move backward based on percentage
+      // strokeDasharray shows the full circle, strokeDashoffset hides part of it
+      const offset = circumference - (average / 100) * circumference;
+
+      // Smoothly animate the stroke offset
+      proficiencyCircle.style.strokeDashoffset = offset;
+
+      // Optional: Log for debugging
+      console.log(
+        `Average Proficiency: ${average}% | Offset: ${offset.toFixed(2)}px`,
+      );
     }
   }
 }
@@ -396,33 +410,38 @@ class AcademicProjectsManager {
     this.projects = [
       {
         name: "SonarSight",
-        description: "Advanced sonar visualization system",
+        description:
+          "An AI-powered mobile system that recognizes Philippine currency and announces it via TTS for the visually impaired.",
         folder: "sonarsight",
-        color: "#1e3a5f",
+        image: "Sonarsight/sonar1.jpg",
       },
       {
         name: "AeroFeedback",
-        description: "Aerodynamic feedback analysis tool",
+        description:
+          "A dedicated feedback and passenger satisfaction website designed exclusively for Aero Airlines to monitor and elevate their flight services.",
         folder: "aerofeedback",
-        color: "#2d5a3d",
+        image: "Aerofeedback/af1.png",
       },
       {
         name: "E-Commerce",
-        description: "Full-stack e-commerce platform",
+        description:
+          "A robust e-commerce platform tailored for our client to maximize their audience reach, streamline online sales, and enhance the digital shopping experience.",
         folder: "e-commerce",
-        color: "#3d3a5a",
+        image: "E-Commerce/e-commerce_1.png",
       },
       {
         name: "VITS",
-        description: "Vehicle information tracking system",
+        description:
+          "A centralized website for our organization that efficiently handles event scheduling, merchandising operations, and official announcements.",
         folder: "vits",
-        color: "#5a3d2d",
+        image: "Vits/vits1.png",
       },
       {
         name: "Balitech",
-        description: "Tourism technology solution",
+        description:
+          "A comprehensive public feedback website where all users are accepted. It is designed to gather in-depth insights, track user satisfaction, and foster open communication between the platform and its diverse community.",
         folder: "balitech",
-        color: "#3d5a4d",
+        image: "Balitech/balitech1.png",
       },
     ];
 
@@ -433,105 +452,39 @@ class AcademicProjectsManager {
   }
 
   init() {
-    this.renderCarousel();
-    this.setupCarouselButtons();
+    this.renderProjectCards();
     this.setupModalButtons();
     this.setupKeyboardShortcuts();
-    this.updateHeroArea();
   }
 
-  renderCarousel() {
-    if (!carouselTrack) return;
+  renderProjectCards() {
+    const projectsGrid = document.getElementById("projectsGrid");
+    if (!projectsGrid) return;
 
-    carouselTrack.innerHTML = "";
+    projectsGrid.innerHTML = "";
     this.projects.forEach((project, index) => {
-      const item = document.createElement("div");
-      item.className = `carousel-item ${index === 0 ? "active" : ""}`;
-      item.innerHTML = `
-        <div style="width: 100%; height: 100%; background: linear-gradient(to right, ${project.color}, rgba(0,0,0,0.3)); display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; font-weight: bold; padding: var(--spacing-lg);">
-          <h3 style="font-size: 1.5rem; margin-bottom: var(--spacing-md);">${project.name}</h3>
-          <p style="font-size: 0.9rem; text-align: center; font-weight: normal;">${project.description}</p>
+      const card = document.createElement("div");
+      card.className = "project-card";
+      card.dataset.projectIndex = index;
+      card.innerHTML = `
+        <div class="project-card-bg" style="background-image: url('${project.image}')"></div>
+        <div class="project-card-overlay"></div>
+        <div class="project-card-content">
+          <h3 class="project-card-title">${project.name}</h3>
+          <p class="project-card-description">${project.description}</p>
         </div>
       `;
-      item.addEventListener("click", () => this.selectProject(index));
-      carouselTrack.appendChild(item);
+      card.addEventListener("click", () => this.openProjectModal(index));
+      projectsGrid.appendChild(card);
     });
   }
 
-  setupCarouselButtons() {
-    if (carouselBtnLeft) {
-      carouselBtnLeft.addEventListener("click", () => this.previousProject());
-    }
-    if (carouselBtnRight) {
-      carouselBtnRight.addEventListener("click", () => this.nextProject());
-    }
-  }
-
-  startAutoRotation() {
-    // Auto-rotate carousel every 4 seconds
-    setInterval(() => {
-      this.nextProject();
-    }, 4000);
-  }
-
-  selectProject(index) {
+  async openProjectModal(index) {
     this.currentProjectIndex = index;
-    this.currentImageIndex = 0;
-    this.updateCarouselUI();
-    this.updateHeroArea();
-    this.preloadProjectImages();
-  }
-
-  previousProject() {
-    this.currentProjectIndex =
-      (this.currentProjectIndex - 1 + this.projects.length) %
-      this.projects.length;
-    this.currentImageIndex = 0;
-    this.updateCarouselUI();
-    this.updateHeroArea();
-  }
-
-  nextProject() {
-    this.currentProjectIndex =
-      (this.currentProjectIndex + 1) % this.projects.length;
-    this.currentImageIndex = 0;
-    this.updateCarouselUI();
-    this.updateHeroArea();
-  }
-
-  updateCarouselUI() {
-    const items = document.querySelectorAll(".carousel-item");
-    items.forEach((item, index) => {
-      if (index === this.currentProjectIndex) {
-        item.classList.add("active");
-      } else {
-        item.classList.remove("active");
-      }
-    });
-  }
-
-  updateHeroArea() {
-    const project = this.projects[this.currentProjectIndex];
-    if (heroBackground) {
-      heroBackground.style.backgroundColor = project.color;
-    }
-    if (heroTitle) {
-      heroTitle.textContent = project.name;
-    }
-    if (heroDescription) {
-      heroDescription.textContent = project.description;
-    }
-  }
-
-  preloadProjectImages() {
-    const folder = this.projects[this.currentProjectIndex].folder;
-    this.projectImages[folder] = this.projectImages[folder] || [];
-  }
-
-  async openModal() {
-    const project = this.projects[this.currentProjectIndex];
+    const project = this.projects[index];
     const folder = project.folder;
 
+    // Load project images if not already loaded
     if (
       !this.projectImages[folder] ||
       this.projectImages[folder].length === 0
@@ -570,7 +523,12 @@ class AcademicProjectsManager {
         "E-Commerce/e-commerce_4.png",
       ],
       vits: [
-        "vits1.png","vits2.png","vits3.png","vits4.png","vits5.png","vits6.png"
+        "Vits/vits1.png",
+        "Vits/vits2.png",
+        "Vits/vits3.png",
+        "Vits/vits4.png",
+        "Vits/vits5.png",
+        "Vits/vits6.png",
       ],
       balitech: [
         "Balitech/balitech1.png",
@@ -602,6 +560,12 @@ class AcademicProjectsManager {
       }
       if (modalProjectTitle) {
         modalProjectTitle.textContent = project.name;
+      }
+      const modalProjectDescription = document.getElementById(
+        "modalProjectDescription",
+      );
+      if (modalProjectDescription) {
+        modalProjectDescription.textContent = project.description;
       }
       if (modalImageCounter) {
         modalImageCounter.textContent = `Image ${this.currentImageIndex + 1} of ${images.length}`;
@@ -645,15 +609,6 @@ class AcademicProjectsManager {
     if (modalNavRight) {
       modalNavRight.addEventListener("click", () => this.nextImage());
     }
-
-    // Add click listener to carousel items to open modal
-    const carouselItems = document.querySelectorAll(".carousel-item");
-    carouselItems.forEach((item) => {
-      item.addEventListener("click", () => {
-        // Single click opens modal
-        this.openModal();
-      });
-    });
   }
 
   setupKeyboardShortcuts() {
@@ -668,7 +623,6 @@ class AcademicProjectsManager {
 }
 
 const academicProjects = new AcademicProjectsManager();
-academicProjects.startAutoRotation();
 
 // ============================================
 // CONTACT FORM

@@ -22,7 +22,8 @@
   --spacing-xxl: 4rem;
 
   /* Typography */
-  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
   --font-size-base: 1rem;
   --font-size-lg: 1.25rem;
   --font-size-xl: 1.5rem;
@@ -74,7 +75,9 @@ body {
   background-color: var(--primary-bg);
   border-bottom: 1px solid var(--border-color);
   z-index: 1000;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
   opacity: 1;
   visibility: visible;
 }
@@ -261,7 +264,12 @@ section:last-child {
   border-bottom: none;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-weight: 700;
   line-height: 1.2;
   margin-bottom: var(--spacing-lg);
@@ -394,7 +402,8 @@ h3 {
 }
 
 @keyframes bobbing {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
   }
   50% {
@@ -428,10 +437,12 @@ h3 {
 }
 
 @keyframes blink {
-  0%, 49% {
+  0%,
+  49% {
     opacity: 1;
   }
-  50%, 100% {
+  50%,
+  100% {
     opacity: 0;
   }
 }
@@ -601,18 +612,32 @@ h3 {
 }
 
 /* ============================================
-   CIRCULAR PROGRESS
+   CIRCULAR PROGRESS - THEME RESPONSIVE
    ============================================ */
+
+:root {
+  /* Progress bar track and fill colors (dark mode) */
+  --progress-track-color: #404040;
+  --progress-fill-color: var(--accent-color);
+  --progress-ring-width: 8px;
+}
+
+[data-theme="light"] {
+  --progress-track-color: #e0e0e0;
+  --progress-fill-color: var(--accent-color);
+}
 
 .average-proficiency {
   display: flex;
   justify-content: center;
+  align-items: center;
   margin-top: var(--spacing-xxl);
   padding-top: var(--spacing-xxl);
   border-top: 1px solid var(--border-color);
+  transition: var(--transition);
 }
 
-.circular-progress {
+.average-chart {
   position: relative;
   width: 200px;
   height: 200px;
@@ -621,146 +646,222 @@ h3 {
   justify-content: center;
 }
 
+/* SVG Container */
 .progress-ring {
-  transform: rotate(-90deg);
   width: 100%;
   height: 100%;
+  transform: rotate(-90deg);
+  transform-origin: center;
 }
 
+/* Background track (faint, unfilled portion) */
 .progress-ring-bg {
   fill: none;
-  stroke: var(--border-color);
-  stroke-width: 8;
-}
-
-.progress-ring-circle {
-  fill: none;
-  stroke: var(--accent-color);
-  stroke-width: 8;
+  stroke: var(--progress-track-color);
+  stroke-width: var(--progress-ring-width);
   stroke-linecap: round;
-  stroke-dasharray: 565;
-  stroke-dashoffset: 565;
-  transition: stroke-dashoffset 0.8s ease;
+  transition: stroke 0.3s ease;
 }
 
+/* Progress fill (animated based on percentage) */
+.progress-ring-fill {
+  fill: none;
+  stroke: var(--progress-fill-color);
+  stroke-width: var(--progress-ring-width);
+  stroke-linecap: round;
+  stroke-dasharray: 565.48;
+  stroke-dashoffset: 565.48;
+  transition:
+    stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+    stroke 0.3s ease;
+}
+
+/* Centered text inside the hollow ring */
 .average-text {
   position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
   width: 100%;
   height: 100%;
+  pointer-events: none;
+  z-index: 10;
 }
 
 .average-percentage {
-  font-size: 2rem;
+  font-size: 2.5rem;
   font-weight: 700;
   color: var(--accent-color);
+  line-height: 1;
+  transition: color 0.3s ease;
 }
 
 .average-label {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: var(--text-secondary);
   margin-top: var(--spacing-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+  font-weight: 500;
+}
+
+/* Responsive sizing for smaller screens */
+@media (max-width: 768px) {
+  .average-chart {
+    width: 160px;
+    height: 160px;
+  }
+
+  .average-percentage {
+    font-size: 2rem;
+  }
+
+  .average-label {
+    font-size: 0.8rem;
+  }
 }
 
 /* ============================================
-   PROJECTS SECTION & CAROUSEL
+   PROJECTS SECTION - MODERN CARD GRID
    ============================================ */
 
 .academic-projects {
-  padding: var(--spacing-xxl) 0;
+  padding: var(--spacing-xxl) var(--spacing-lg);
+  background-color: var(--primary-bg);
 }
 
-.academic-hero {
-  position: relative;
-  width: 95%;
-  max-width: 1000px; 
-  aspect-ratio: 16 / 9; 
-  max-height: 500px; /* Caps the height so it doesn't get unmanageably tall */
-  margin: 0 auto;    
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.projects-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.projects-title {
+  font-size: var(--font-size-3xl);
+  margin-bottom: var(--spacing-md);
+  color: var(--text-primary);
   text-align: center;
+}
+
+.projects-subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: var(--spacing-xxl);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xxl);
+}
+
+.project-card {
+  position: relative;
+  height: 300px;
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid var(--border-color);
   cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+    box-shadow 0.3s ease,
+    filter 0.3s ease;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border-color);
 }
 
-.academic-hero:hover {
-  border-color: var(--accent-color);
-  box-shadow: var(--shadow);
-  transform: translateY(-4px);
+.project-card:hover {
+  transform: scale(1.05) translateY(-8px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
 }
 
-.hero-background {
+.project-card-bg {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
-  background-size: cover; /* Forces the image to fill the box smoothly */
-  background-position: center; 
+  background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
-  transition: background-image 0.5s ease-in-out;
+  z-index: 0;
 }
 
-.academic-hero .hero-content {
-  position: relative;
+.project-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
   z-index: 1;
-  padding: 0 var(--spacing-xxl);
+  transition: background 0.3s ease;
 }
 
-.academic-hero .hero-title {
-  font-size: var(--font-size-3xl);
-  margin-bottom: var(--spacing-lg);
-  color: #ffffff !important;
+.project-card:hover .project-card-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
 }
 
-.academic-hero .hero-description {
-  color: rgba(255, 255, 255, 0.9) !important;
-  font-size: var(--font-size-lg);
-}
-
-.carousel-controls {
+.project-card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--spacing-lg);
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+  z-index: 2;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--spacing-lg);
-  margin-top: var(--spacing-xl);
-}
-
-/* The true fix for the buttons! Position Static ensures they stay put. */
-.carousel-btn {
-  position: static; 
-  background-color: var(--accent-color);
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
   color: #ffffff;
-  border: none;
-  padding: 12px 28px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  border-radius: 30px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: auto; /* Overrides the old 44px lock */
-  height: auto;
-  transition: opacity 0.3s ease, transform 0.2s ease;
 }
 
-.carousel-btn:hover {
-  opacity: 0.9;
-  transform: translateY(-2px);
+.project-card-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+  color: #ffffff;
+}
+
+.project-card-description {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive Grid */
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .project-card {
+    height: 250px;
+  }
+
+  .projects-title {
+    font-size: var(--font-size-2xl);
+  }
 }
 
 /* ============================================
@@ -813,19 +914,33 @@ h3 {
   box-shadow: var(--shadow);
   width: 90%;
   max-width: 1000px;
-  max-height: 80vh;
-  overflow-y: auto;
+  max-height: 90vh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-lg);
-  padding: var(--spacing-xl);
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+
+.modal-content.immersive-modal {
+  height: 90vh;
+}
+
+/* Image backdrop container for immersive layout */
+.modal-image-backdrop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
 }
 
 .modal-image-container {
   width: 100%;
-  max-width: 600px;
-  aspect-ratio: 16 / 9;
+  max-width: 100%;
+  max-height: 60vh;
   background-color: var(--secondary-bg);
   border-radius: 8px;
   overflow: hidden;
@@ -834,25 +949,67 @@ h3 {
   justify-content: center;
 }
 
+/* Image fills the modal backdrop */
 .modal-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
+/* Dark gradient overlay at bottom for text readability */
+.modal-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15, 15, 15, 1) 0%,
+    rgba(15, 15, 15, 0.7) 40%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Text overlay positioned at bottom-left over the image */
+.modal-text-overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 40px;
+  z-index: 2003;
+  color: white;
+}
+
 .modal-info {
-  text-align: center;
+  text-align: left;
+  width: 100%;
 }
 
 .modal-project-title {
   font-size: var(--font-size-xl);
   font-weight: 600;
-  margin-bottom: var(--spacing-sm);
+  margin: 0 0 var(--spacing-sm) 0;
+  color: white;
+}
+
+.modal-project-description {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.95);
+  margin: 0;
+  line-height: 1.6;
+  max-width: 100%;
 }
 
 .modal-image-counter {
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  z-index: 2004;
   font-size: var(--font-size-sm);
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: 4px;
+  margin: 0;
 }
 
 .modal-nav {
@@ -886,23 +1043,76 @@ h3 {
   position: absolute;
   top: var(--spacing-md);
   right: var(--spacing-md);
-  background: none;
+  background: rgba(0, 0, 0, 0.5);
   border: none;
   font-size: 2rem;
-  color: var(--text-primary);
+  color: white;
   cursor: pointer;
-  z-index: 2002;
-  padding: 0;
+  z-index: 2005;
+  padding: var(--spacing-xs);
   width: 44px;
   height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: var(--transition);
+  border-radius: 4px;
 }
 
 .modal-close:hover {
+  background: rgba(0, 0, 0, 0.8);
   color: var(--accent-color);
+}
+
+/* Responsive Modal Sizing */
+@media (max-width: 768px) {
+  .modal-content {
+    width: 95%;
+    max-width: 100%;
+    max-height: 95vh;
+    height: 95vh;
+  }
+
+  .modal-image-backdrop {
+    border-radius: 8px;
+  }
+
+  .modal-text-overlay {
+    bottom: 15px;
+    left: 15px;
+    right: 50px;
+  }
+
+  .modal-image-container {
+    max-height: 50vh;
+  }
+
+  .modal-nav {
+    padding: var(--spacing-md);
+    font-size: 1.2rem;
+  }
+
+  .modal-nav-left {
+    left: var(--spacing-sm);
+  }
+
+  .modal-nav-right {
+    right: var(--spacing-sm);
+  }
+
+  .modal-project-title {
+    font-size: var(--font-size-lg);
+  }
+
+  .modal-project-description {
+    font-size: 0.85rem;
+  }
+
+  .modal-image-counter {
+    bottom: 12px;
+    right: 15px;
+    font-size: 0.8rem;
+  }
 }
 
 /* ============================================
