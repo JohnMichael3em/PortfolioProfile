@@ -848,6 +848,66 @@ h3 {
   text-overflow: ellipsis;
 }
 
+/* === Immersive card backgrounds with dark gradient overlay === */
+.project-card {
+  position: relative;
+  height: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+  background-color: #111;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Exact background mappings with required dark gradient overlay */
+.project-card[data-project-id="sonarsight"] {
+  background:
+    linear-gradient(to top, rgba(15, 15, 15, 1) 0%, rgba(15, 15, 15, 0.2) 100%),
+    url("sonarsight/1.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.project-card[data-project-id="aerofeedback"] {
+  background:
+    linear-gradient(to top, rgba(15, 15, 15, 1) 0%, rgba(15, 15, 15, 0.2) 100%),
+    url("aerofeedback/1.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.project-card[data-project-id="e-commerce"] {
+  background:
+    linear-gradient(to top, rgba(15, 15, 15, 1) 0%, rgba(15, 15, 15, 0.2) 100%),
+    url("e-commerce/1.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.project-card[data-project-id="vits"] {
+  background:
+    linear-gradient(to top, rgba(15, 15, 15, 1) 0%, rgba(15, 15, 15, 0.2) 100%),
+    url("vits/1.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.project-card[data-project-id="balitech"] {
+  background:
+    linear-gradient(to top, rgba(15, 15, 15, 1) 0%, rgba(15, 15, 15, 0.2) 100%),
+    url("balitech/1.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
 /* Responsive Grid */
 @media (max-width: 768px) {
   .projects-grid {
