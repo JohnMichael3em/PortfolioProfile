@@ -276,31 +276,31 @@ class TechStackManager {
     this.techItems = [
       {
         name: "HTML",
-        proficiency: 80,
+        proficiency: 50,
         icon: "html.png",
         description: "Expert in semantic HTML5",
       },
       {
         name: "CSS",
-        proficiency: 70,
+        proficiency: 40,
         icon: "css.png",
         description: "Proficient in responsive design",
       },
       {
         name: "JavaScript",
-        proficiency: 60,
+        proficiency: 40,
         icon: "javascript.png",
         description: "Intermediate ES6+ skills",
       },
       {
         name: "Python",
-        proficiency: 60,
+        proficiency: 50,
         icon: "python.png",
         description: "Comfortable with backend tasks",
       },
       {
         name: "SQL",
-        proficiency: 60,
+        proficiency: 50,
         icon: "sql.png",
         description: "Database query expertise",
       },
@@ -312,7 +312,7 @@ class TechStackManager {
       },
       {
         name: "PostgreSQL",
-        proficiency: 40,
+        proficiency: 30,
         icon: "Postgresql.png",
         description: "Advanced SQL concepts",
       },
