@@ -13,6 +13,12 @@ const cursor = document.querySelector(".cursor");
 const htmlIcon = document.getElementById("htmlIcon");
 const cssIcon = document.getElementById("cssIcon");
 const javaIcon = document.getElementById("javaIcon");
+const pythonIcon = document.getElementById("pythonIcon");
+const sqlIcon = document.getElementById("sqlIcon");
+const mysqlIcon = document.getElementById("mysqlIcon");
+const postgresqlIcon = document.getElementById("postgresqlIcon");
+const laravelIcon = document.getElementById("laravelIcon");
+const sqliteIcon = document.getElementById("sqliteIcon");
 
 // Tech stack elements
 const techGrid = document.getElementById("techGrid");
@@ -232,10 +238,21 @@ class FloatingIconsManager {
   }
 
   init() {
-    const icons = [htmlIcon, cssIcon, javaIcon];
+    const icons = [
+      htmlIcon,
+      cssIcon,
+      javaIcon,
+      pythonIcon,
+      sqlIcon,
+      mysqlIcon,
+      postgresqlIcon,
+      laravelIcon,
+      sqliteIcon,
+    ];
     icons.forEach((icon) => {
       if (icon) {
         icon.addEventListener("click", () => this.scrollToTechStack());
+        icon.style.cursor = "pointer";
       }
     });
   }
@@ -453,6 +470,7 @@ class AcademicProjectsManager {
     this.projects.forEach((project, index) => {
       const card = document.createElement("div");
       card.className = "project-card";
+      card.dataset.projectId = project.folder;
 
       // Build background element and overlay to keep CSS separation
       const previewImages = this.loadProjectImages(project.folder) || [];

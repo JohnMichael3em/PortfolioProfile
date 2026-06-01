@@ -358,56 +358,77 @@ h3 {
   padding: 8px;
   object-fit: contain;
   z-index: 3;
+  animation: counter-rotate 30s linear infinite;
 }
 
 .floating-icon:hover {
   background-color: var(--accent-color);
   color: var(--primary-bg);
-  transform: scale(1.1);
 }
 
-#htmlIcon {
-  top: -20px;
+/* Solar System Orbit Animation */
+.icon-orbit {
+  position: absolute;
+  width: 60px;
+  height: 60px;
   left: 50%;
-  transform: translateX(-50%);
-}
-
-#cssIcon {
   top: 50%;
-  right: -20px;
-  transform: translateY(-50%);
+  animation: orbit 30s linear infinite;
 }
 
-#javaIcon {
-  bottom: -20px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-/* Floating Icon Bobbing Animation */
-.floating-icon {
-  animation: bobbing 3s ease-in-out infinite;
-}
-
-.icon-html {
+/* Individual orbit delays (40 degrees apart for 9 icons) */
+.icon-orbit-1 {
   animation-delay: 0s;
 }
 
-.icon-css {
-  animation-delay: 0.2s;
+.icon-orbit-2 {
+  animation-delay: -3.33s;
 }
 
-.icon-java {
-  animation-delay: 0.4s;
+.icon-orbit-3 {
+  animation-delay: -6.66s;
 }
 
-@keyframes bobbing {
-  0%,
-  100% {
-    transform: translateY(0);
+.icon-orbit-4 {
+  animation-delay: -10s;
+}
+
+.icon-orbit-5 {
+  animation-delay: -13.33s;
+}
+
+.icon-orbit-6 {
+  animation-delay: -16.66s;
+}
+
+.icon-orbit-7 {
+  animation-delay: -20s;
+}
+
+.icon-orbit-8 {
+  animation-delay: -23.33s;
+}
+
+.icon-orbit-9 {
+  animation-delay: -26.66s;
+}
+
+/* Counter-rotation animation for icons to keep them upright */
+@keyframes orbit {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) translateY(-150px);
   }
-  50% {
-    transform: translateY(-20px);
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg) translateY(-150px);
+  }
+}
+
+@keyframes counter-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
   }
 }
 
@@ -469,8 +490,8 @@ h3 {
 }
 
 .social-links img {
-  width: 30px;
-  height: 30px;
+  width: 25px;
+  height: 25px;
   object-fit: contain;
   display: block;
 }
@@ -867,7 +888,7 @@ h3 {
   background-position: center;
 }
 
-/* Exact background mappings with required dark gradient overlay */
+/* Immersive background images with dark gradient overlay for text readability */
 .project-card[data-project-id="sonarsight"] {
   background:
     linear-gradient(to top, rgba(15, 15, 15, 1) 0%, rgba(15, 15, 15, 0.2) 100%),
