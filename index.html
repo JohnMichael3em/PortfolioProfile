@@ -14,8 +14,11 @@
         <nav class="nav-main" id="navMain">
           <a href="#hero" class="nav-link">Home</a>
           <a href="#about" class="nav-link">About</a>
+          <a href="#education" class="nav-link">Education</a>
           <a href="#tech-stack" class="nav-link">Skills</a>
           <a href="#academic-projects" class="nav-link">Projects</a>
+          <a href="#certifications" class="nav-link">Certificates</a>
+          <a href="#internship" class="nav-link">Internship</a>
           <a href="#contact" class="nav-link">Contact</a>
         </nav>
         <button
@@ -40,10 +43,15 @@
       <nav class="nav-sidebar">
         <a href="#hero" class="nav-link sidebar-nav-link">Home</a>
         <a href="#about" class="nav-link sidebar-nav-link">About</a>
+        <a href="#education" class="nav-link sidebar-nav-link">Education</a>
         <a href="#tech-stack" class="nav-link sidebar-nav-link">Skills</a>
         <a href="#academic-projects" class="nav-link sidebar-nav-link"
           >Projects</a
         >
+        <a href="#certifications" class="nav-link sidebar-nav-link"
+          >Certifications</a
+        >
+        <a href="#internship" class="nav-link sidebar-nav-link">Internship</a>
         <a href="#contact" class="nav-link sidebar-nav-link">Contact</a>
       </nav>
       <div class="sidebar-footer">@2026 John Michael Javines</div>
@@ -169,12 +177,29 @@
       <div class="about-container">
         <h2>About Me</h2>
         <p>
-          I am a third-year BSIT student at Pamantasan ng Lungsod ng Valenzuela
+          I am a 4th Year BSIT student at Pamantasan ng Lungsod ng Valenzuela
           (PLV) with a strong focus on software engineering, web development,
           UI/UX design, and QA testing. Beyond my core development skills, I
           also possess foundational knowledge in networking, Cisco technologies,
           network cable crimping, and system troubleshooting.
         </p>
+      </div>
+    </section>
+
+    <section id="education" class="education section-band">
+      <div class="section-container education-container">
+        <h2>Education</h2>
+        <article class="education-entry">
+          <div class="education-marker" aria-hidden="true"></div>
+          <div>
+            <p class="eyebrow">Current studies</p>
+            <h3>Bachelor of Science in Information Technology</h3>
+            <p class="education-school">
+              Pamantasan ng Lungsod ng Valenzuela (PLV)
+            </p>
+            <p class="education-status">4th Year BSIT Student</p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -305,13 +330,113 @@
       </div>
     </section>
 
+    <section id="certifications" class="certifications section-band">
+      <div class="section-container">
+        <div class="section-heading">
+          <p class="eyebrow">Learning & recognition</p>
+          <h2>Certifications &amp; Achievements</h2>
+        </div>
+        <div class="certificate-grid" id="certificateGrid"></div>
+        <div class="empty-state" id="certificateEmptyState" hidden>
+          <span class="empty-state-mark" aria-hidden="true">+</span>
+          <h3>Certificates will appear here</h3>
+          <p>
+            No certificate images have been added yet. This gallery is ready for
+            verified certificates and learning achievements.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="internship" class="internship section-band">
+      <div class="section-container">
+        <div class="section-heading">
+          <p class="eyebrow">Professional experience</p>
+          <h2>Internship Experience</h2>
+        </div>
+
+        <article class="internship-overview">
+          <div class="internship-heading-row">
+            <div>
+              <p class="eyebrow" id="internshipDepartment"></p>
+              <h3 id="internshipPosition"></h3>
+              <p class="internship-company" id="internshipCompany"></p>
+            </div>
+            <p class="internship-period" id="internshipPeriod"></p>
+          </div>
+          <p class="internship-summary" id="internshipSummary"></p>
+        </article>
+
+        <article class="audit-highlight" aria-label="Key audit accomplishment">
+          <p class="audit-value" id="auditValue"></p>
+          <div>
+            <h3 id="auditLabel"></h3>
+            <p id="auditDescription"></p>
+          </div>
+        </article>
+
+        <div class="responsibility-grid" id="responsibilityGrid"></div>
+
+        <div class="internship-subsection">
+          <div class="subsection-heading">
+            <p class="eyebrow">Results &amp; contribution</p>
+            <h3>Key Accomplishments</h3>
+          </div>
+          <ul class="accomplishment-list" id="accomplishmentList"></ul>
+        </div>
+
+        <div class="internship-subsection">
+          <div class="subsection-heading">
+            <p class="eyebrow">Experience gained</p>
+            <h3>Skills &amp; Competencies Developed</h3>
+          </div>
+          <ul class="skill-tags" id="internshipSkills"></ul>
+        </div>
+
+        <div class="internship-subsection ojt-gallery-section">
+          <div class="subsection-heading">
+            <p class="eyebrow">On-the-job training</p>
+            <h3>My OJT Journey</h3>
+          </div>
+          <div class="ojt-gallery" id="ojtGallery"></div>
+          <div
+            class="empty-state empty-state-compact"
+            id="ojtEmptyState"
+            hidden
+          >
+            <span class="empty-state-mark" aria-hidden="true">+</span>
+            <div>
+              <h3>Gallery ready for your photos</h3>
+              <p>
+                No internship photos have been added. Add only images approved
+                for public sharing and free of private records or personal data.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Modal/Lightbox -->
     <div class="modal-backdrop" id="modalBackdrop"></div>
-    <div class="modal" id="projectModal">
-      <button class="modal-close" id="modalCloseBtn">✕</button>
+    <div
+      class="modal"
+      id="projectModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalProjectTitle"
+    >
+      <button
+        class="modal-close"
+        id="modalCloseBtn"
+        aria-label="Close image viewer"
+      >
+        ✕
+      </button>
       <div class="modal-content immersive-modal">
         <!-- Image as backdrop with gradient overlay and text on top -->
         <div class="modal-image-backdrop">
+          <img id="modalImageBackdrop" src="" alt="" class="modal-image-blur" />
           <img id="modalImage" src="" alt="Project image" class="modal-image" />
           <!-- Dark gradient overlay at bottom for text readability -->
           <div class="modal-gradient-overlay"></div>
@@ -328,10 +453,18 @@
         <p class="modal-image-counter" id="modalImageCounter"></p>
       </div>
       <!-- Navigation arrows on top layer -->
-      <button class="modal-nav modal-nav-left" id="modalNavLeft">
+      <button
+        class="modal-nav modal-nav-left"
+        id="modalNavLeft"
+        aria-label="Previous image"
+      >
         &#10094;
       </button>
-      <button class="modal-nav modal-nav-right" id="modalNavRight">
+      <button
+        class="modal-nav modal-nav-right"
+        id="modalNavRight"
+        aria-label="Next image"
+      >
         &#10095;
       </button>
     </div>
@@ -370,12 +503,11 @@
         <div class="about-description">
           <h3>About Me</h3>
           <p>
-            I am a third-year BSIT student at Pamantasan ng Lungsod ng
-            Valenzuela (PLV) with a strong focus on software engineering, web
-            development, UI/UX design, and QA testing. Beyond my core
-            development skills, I also possess foundational knowledge in
-            networking, Cisco technologies, network cable crimping, and system
-            troubleshooting.
+            I am a 4th Year BSIT student at Pamantasan ng Lungsod ng Valenzuela
+            (PLV) with a strong focus on software engineering, web development,
+            UI/UX design, and QA testing. Beyond my core development skills, I
+            also possess foundational knowledge in networking, Cisco
+            technologies, network cable crimping, and system troubleshooting.
           </p>
           <p style="margin-top: var(--spacing-lg)">
             I'm passionate about creating intuitive and engaging digital
@@ -392,6 +524,10 @@
     </footer>
 
     <!-- Scripts -->
+    <script src="project-data.js"></script>
+    <script src="certifications-data.js"></script>
+    <script src="internship-data.js"></script>
+    <script src="ojt-gallery-data.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

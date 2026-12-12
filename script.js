@@ -41,7 +41,11 @@ const modalCloseBtn = document.getElementById("modalCloseBtn");
 const modalNavLeft = document.getElementById("modalNavLeft");
 const modalNavRight = document.getElementById("modalNavRight");
 const modalImage = document.getElementById("modalImage");
+const modalImageBackdrop = document.getElementById("modalImageBackdrop");
 const modalProjectTitle = document.getElementById("modalProjectTitle");
+const modalProjectDescription = document.getElementById(
+  "modalProjectDescription",
+);
 const modalImageCounter = document.getElementById("modalImageCounter");
 
 // Contact elements
@@ -178,7 +182,7 @@ const sidebarManager = new SidebarManager();
 class TypingAnimation {
   constructor() {
     this.phrases = [
-      "I'm a BSIT Student",
+      "I'm a 4th Year BSIT Student",
       "Aspiring Front End Developer",
       "Aspiring UI/UX Designer",
       "Aspiring QA Tester",
@@ -411,47 +415,11 @@ const techStack = new TechStackManager();
 
 class AcademicProjectsManager {
   constructor() {
-    this.projects = [
-      {
-        name: "SonarSight",
-        description:
-          "AI-powered mobile system designed to provide real-time audio navigation and obstacle detection for the visually impaired",
-        folder: "sonarsight",
-        color: "#1e3a5f",
-      },
-      {
-        name: "AeroFeedback",
-        description:
-          "A dedicated feedback collection platform tailored for Aero Airlines to gather passenger insights and improve service quality",
-        folder: "aerofeedback",
-        color: "#2d5a3d",
-      },
-      {
-        name: "E-Commerce",
-        description:
-          "A robust e-commerce platform with comprehensive features for product catalog management, shopping cart functionality, and secure transactions to streamline online sales",
-        folder: "e-commerce",
-        color: "#3d3a5a",
-      },
-      {
-        name: "VITS",
-        description:
-          "A centralized website for student events, featuring comprehensive event discovery, ticket booking, and event scheduling capabilities",
-        folder: "vits",
-        color: "#5a3d2d",
-      },
-      {
-        name: "Balitech",
-        description:
-          "A comprehensive public feedback website designed to gather insights and suggestions from the community to improve community services",
-        folder: "balitech",
-        color: "#3d5a4d",
-      },
-    ];
-
+    this.projects = window.portfolioProjects;
     this.currentProjectIndex = 0;
     this.currentImageIndex = 0;
-    this.projectImages = {};
+    this.activeGallery = [];
+    this.viewerTrigger = null;
     this.init();
   }
 
@@ -470,36 +438,44 @@ class AcademicProjectsManager {
     this.projects.forEach((project, index) => {
       const card = document.createElement("div");
       card.className = "project-card";
-      card.dataset.projectId = project.folder;
+      card.dataset.projectId = project.id;
+      card.setAttribute("role", "button");
+      card.tabIndex = 0;
+      card.setAttribute("aria-label", `Open ${project.name} project`);
 
-      // Build background element and overlay to keep CSS separation
-      const previewImages = this.loadProjectImages(project.folder) || [];
-      const preview = previewImages.length > 0 ? previewImages[0] : "";
+      const preview = project.images[0];
 
-      const bg = document.createElement("div");
+      const bg = document.createElement("img");
       bg.className = "project-card-bg";
-      if (preview) {
-        bg.style.backgroundImage = `url('${preview}')`;
-      } else {
-        // fallback to gradient using project color
-        bg.style.backgroundImage = `linear-gradient(135deg, ${project.color}, rgba(0,0,0,0.3))`;
-      }
+      bg.src = preview;
+      bg.alt = `${project.name} project preview`;
+      bg.loading = "lazy";
+      bg.decoding = "async";
 
       const overlay = document.createElement("div");
       overlay.className = "project-card-overlay";
 
       const content = document.createElement("div");
       content.className = "project-card-content";
-      content.innerHTML = `
-        <h3 class="project-card-title">${project.name}</h3>
-        <p class="project-card-description">${project.description}</p>
-      `;
+      const title = document.createElement("h3");
+      title.className = "project-card-title";
+      title.textContent = project.name;
+      const description = document.createElement("p");
+      description.className = "project-card-description";
+      description.textContent = project.description;
+      content.append(title, description);
 
       card.appendChild(bg);
       card.appendChild(overlay);
       card.appendChild(content);
 
       card.addEventListener("click", () => this.openProjectModal(index));
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          this.openProjectModal(index);
+        }
+      });
       projectsGrid.appendChild(card);
     });
   }
@@ -525,7 +501,6 @@ class AcademicProjectsManager {
     this.currentImageIndex = 0;
     this.updateCarouselUI();
     this.updateHeroArea();
-    this.preloadProjectImages();
   }
 
   previousProject() {
@@ -569,130 +544,75 @@ class AcademicProjectsManager {
     }
   }
 
-  preloadProjectImages() {
-    const folder = this.projects[this.currentProjectIndex].folder;
-    this.projectImages[folder] = this.projectImages[folder] || [];
-  }
-
   openProjectModal(index) {
     this.currentProjectIndex = index;
+    this.viewerTrigger = document.activeElement;
     this.currentImageIndex = 0;
-    this.openModal();
+    const project = this.projects[index];
+    this.activeGallery = project.images.map((src, imageIndex) => ({
+      src,
+      title: project.name,
+      description: project.description,
+      alt: `${project.name} screenshot ${imageIndex + 1}`,
+    }));
+    this.openActiveGallery();
   }
 
-  async openModal() {
-    const project = this.projects[this.currentProjectIndex];
-    const folder = project.folder;
+  openMediaViewer(items, index = 0) {
+    this.viewerTrigger = document.activeElement;
+    this.activeGallery = items;
+    this.currentImageIndex = index;
+    this.openActiveGallery();
+  }
 
-    if (
-      !this.projectImages[folder] ||
-      this.projectImages[folder].length === 0
-    ) {
-      this.projectImages[folder] = await this.loadProjectImages(folder);
-    }
-
-    this.currentImageIndex = 0;
+  openActiveGallery() {
+    if (this.activeGallery.length === 0) return;
     this.showModalImage();
     if (projectModal) projectModal.classList.add("active");
     if (modalBackdrop) modalBackdrop.classList.add("active");
     document.body.style.overflow = "hidden";
-  }
-
-  async loadProjectImages(folder) {
-    const imageMap = {
-      sonarsight: [
-        "Sonarsight/sonar1.jpg",
-        "Sonarsight/sonar2.jpg",
-        "Sonarsight/sonar3.jpg",
-        "Sonarsight/sonar4.jpg",
-      ],
-      aerofeedback: [
-        "Aerofeedback/af1.png",
-        "Aerofeedback/af2.png",
-        "Aerofeedback/af3.png",
-        "Aerofeedback/af4.png",
-        "Aerofeedback/af5.png",
-        "Aerofeedback/af6.png",
-      ],
-      "e-commerce": [
-        "E-Commerce/e-commerce_1.png",
-        "E-Commerce/e-commerce_2.png",
-        "E-Commerce/e-commerce_3.png",
-        "E-Commerce/e-commerce_4.png",
-      ],
-      vits: [
-        "Vits/vits1.png",
-        "Vits/vits2.png",
-        "Vits/vits3.png",
-        "Vits/vits4.png",
-        "Vits/vits5.png",
-        "Vits/vits6.png",
-      ],
-      balitech: [
-        "Balitech/balitech1.png",
-        "Balitech/balitech2.png",
-        "Balitech/balitech3.png",
-        "Balitech/balitech4.png",
-        "Balitech/balitech5.png",
-      ],
-    };
-    return imageMap[folder] || [];
+    if (modalCloseBtn) modalCloseBtn.focus();
   }
 
   closeModal() {
     if (projectModal) projectModal.classList.remove("active");
     if (modalBackdrop) modalBackdrop.classList.remove("active");
     document.body.style.overflow = "auto";
+    if (this.viewerTrigger instanceof HTMLElement) this.viewerTrigger.focus();
   }
 
   showModalImage() {
-    const project = this.projects[this.currentProjectIndex];
-    const folder = project.folder;
-    const images = this.projectImages[folder] || [];
-
-    if (images.length > 0) {
-      const imagePath = images[this.currentImageIndex];
-      if (modalImage) {
-        modalImage.src = imagePath;
-      }
+    const image = this.activeGallery[this.currentImageIndex];
+    if (!image) return;
+    if (modalImage) {
+      modalImage.src = image.src;
+      modalImage.alt = image.alt || image.title;
     }
-
+    if (modalImageBackdrop) modalImageBackdrop.src = image.src;
     if (modalProjectTitle) {
-      modalProjectTitle.textContent = project.name;
+      modalProjectTitle.textContent = image.title;
     }
-
-    const modalProjectDescription = document.getElementById(
-      "modalProjectDescription",
-    );
     if (modalProjectDescription) {
-      modalProjectDescription.textContent = project.description;
+      modalProjectDescription.textContent = image.description || "";
     }
-
     if (modalImageCounter) {
-      const totalImages = images.length;
-      if (totalImages > 0) {
-        modalImageCounter.textContent = `Image ${this.currentImageIndex + 1} of ${totalImages}`;
-      }
+      modalImageCounter.textContent = `${this.currentImageIndex + 1} / ${this.activeGallery.length}`;
     }
   }
 
   nextImage() {
-    const project = this.projects[this.currentProjectIndex];
-    const folder = project.folder;
-    const images = this.projectImages[folder] || [];
-    if (images.length > 0) {
-      this.currentImageIndex = (this.currentImageIndex + 1) % images.length;
+    if (this.activeGallery.length > 0) {
+      this.currentImageIndex =
+        (this.currentImageIndex + 1) % this.activeGallery.length;
       this.showModalImage();
     }
   }
 
   previousImage() {
-    const project = this.projects[this.currentProjectIndex];
-    const folder = project.folder;
-    const images = this.projectImages[folder] || [];
-    if (images.length > 0) {
+    if (this.activeGallery.length > 0) {
       this.currentImageIndex =
-        (this.currentImageIndex - 1 + images.length) % images.length;
+        (this.currentImageIndex - 1 + this.activeGallery.length) %
+        this.activeGallery.length;
       this.showModalImage();
     }
   }
@@ -718,12 +638,175 @@ class AcademicProjectsManager {
         if (e.key === "Escape") this.closeModal();
         if (e.key === "ArrowLeft") this.previousImage();
         if (e.key === "ArrowRight") this.nextImage();
+        if (e.key === "Tab") {
+          const controls = [modalCloseBtn, modalNavLeft, modalNavRight].filter(
+            Boolean,
+          );
+          const firstControl = controls[0];
+          const lastControl = controls[controls.length - 1];
+          if (e.shiftKey && document.activeElement === firstControl) {
+            e.preventDefault();
+            lastControl.focus();
+          } else if (!e.shiftKey && document.activeElement === lastControl) {
+            e.preventDefault();
+            firstControl.focus();
+          }
+        }
       }
     });
   }
 }
 
 const academicProjects = new AcademicProjectsManager();
+
+class PortfolioSectionsManager {
+  constructor() {
+    this.internship = window.portfolioInternship;
+    this.renderCertifications();
+    this.renderInternship();
+  }
+
+  renderCertifications() {
+    const grid = document.getElementById("certificateGrid");
+    const emptyState = document.getElementById("certificateEmptyState");
+    const certificates = window.portfolioCertifications || [];
+    if (!grid || !emptyState) return;
+
+    grid.replaceChildren();
+    emptyState.hidden = certificates.length > 0;
+    certificates.forEach((certificate, index) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "certificate-card";
+      card.setAttribute("aria-label", `View certificate: ${certificate.title}`);
+
+      const image = document.createElement("img");
+      image.className = "certificate-preview";
+      image.src = certificate.image;
+      image.alt = certificate.alt || `${certificate.title} certificate`;
+      image.loading = "lazy";
+      image.decoding = "async";
+
+      const copy = document.createElement("div");
+      copy.className = "certificate-copy";
+      const title = document.createElement("h3");
+      title.textContent = certificate.title;
+      const organization = document.createElement("p");
+      organization.textContent = certificate.organization || "";
+      const date = document.createElement("p");
+      date.textContent = certificate.date || "";
+      copy.append(title, organization, date);
+      card.append(image, copy);
+
+      image.addEventListener("error", () => {
+        card.remove();
+        emptyState.hidden = grid.children.length > 0;
+      });
+      card.addEventListener("click", () => {
+        const items = certificates.map((item) => ({
+          src: item.image,
+          title: item.title,
+          description: [item.organization, item.date]
+            .filter(Boolean)
+            .join(" · "),
+          alt: item.alt || `${item.title} certificate`,
+        }));
+        academicProjects.openMediaViewer(items, index);
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  renderInternship() {
+    const data = this.internship;
+    if (!data) return;
+
+    this.setText("internshipDepartment", data.department);
+    this.setText("internshipPosition", data.position);
+    this.setText("internshipCompany", data.company);
+    this.setText("internshipPeriod", data.period);
+    this.setText("internshipSummary", data.summary);
+    this.setText("auditValue", data.auditAchievement.value);
+    this.setText("auditLabel", data.auditAchievement.label);
+    this.setText("auditDescription", data.auditAchievement.description);
+
+    const responsibilities = document.getElementById("responsibilityGrid");
+    data.responsibilities.forEach((group) => {
+      const article = document.createElement("article");
+      article.className = "responsibility-group";
+      const heading = document.createElement("h3");
+      heading.textContent = group.title;
+      const list = document.createElement("ul");
+      group.items.forEach((item) => {
+        const listItem = document.createElement("li");
+        listItem.textContent = item;
+        list.appendChild(listItem);
+      });
+      article.append(heading, list);
+      responsibilities.appendChild(article);
+    });
+
+    this.renderList("accomplishmentList", data.accomplishments);
+    this.renderList("internshipSkills", data.skills);
+    this.renderOjtGallery(window.portfolioOjtGallery || []);
+  }
+
+  renderList(elementId, values) {
+    const list = document.getElementById(elementId);
+    if (!list) return;
+    list.replaceChildren();
+    values.forEach((value) => {
+      const item = document.createElement("li");
+      item.textContent = value;
+      list.appendChild(item);
+    });
+  }
+
+  renderOjtGallery(images) {
+    const gallery = document.getElementById("ojtGallery");
+    const emptyState = document.getElementById("ojtEmptyState");
+    if (!gallery || !emptyState) return;
+
+    gallery.replaceChildren();
+    emptyState.hidden = images.length > 0;
+    images.forEach((item, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "ojt-photo-button";
+      button.setAttribute("aria-label", `View photo: ${item.title}`);
+      const image = document.createElement("img");
+      image.className = "ojt-photo-preview";
+      image.src = item.image;
+      image.alt = item.alt || item.title;
+      image.loading = "lazy";
+      image.decoding = "async";
+      button.appendChild(image);
+      image.addEventListener("error", () => {
+        button.remove();
+        emptyState.hidden = gallery.children.length > 0;
+      });
+      button.addEventListener("click", () => {
+        academicProjects.openMediaViewer(
+          images.map((photo) => ({
+            src: photo.image,
+            title: photo.title,
+            description: photo.description || "",
+            alt: photo.alt || photo.title,
+          })),
+          index,
+        );
+      });
+      gallery.appendChild(button);
+    });
+  }
+
+  setText(elementId, value) {
+    const element = document.getElementById(elementId);
+    if (element) element.textContent = value || "";
+  }
+}
+
+const portfolioSections = new PortfolioSectionsManager();
 
 // ============================================
 // CONTACT FORM
